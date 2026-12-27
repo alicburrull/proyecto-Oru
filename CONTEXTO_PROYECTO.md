@@ -11,6 +11,7 @@ Documento de referencia para mantener continuidad entre sesiones de desarrollo.
 El juego tiene **8 capítulos**: 1 Recordar, 2 Escape, 3 Raíces, 4 Marea, 5 Olvido, 6 Latido, 7 Despertar y 8 El último huevo. El capítulo 1 son `Nivel1`, `Nivel2` y `Nivel3` (apartado 2a), el 2 las cuatro escenas `Cap2_*` (2b), el 3 las `Cap3_*` (2c) y del 4 al 8 las `Cap4_*` a `Cap8_*` (2d). Entre capítulos hay escenas mudas `Historia_*` (2e).
 
 Orden en `ProjectSettings/EditorBuildSettings.asset`:
+0. **`IntroEstudio`** (`Assets/Scenes/IntroEstudio.unity`) — La animación de indierocadevs (`IntroEstudio.cs`, vídeo en `Texturas/Marca/IntroEstudio.webm`). Va la primera: sale una sola vez, al abrir el juego, después del logo de Unity, y da paso a `MenuPrincipal`. Se salta con cualquier tecla, clic o botón. En el Editor solo se ve dando a Play con esta escena abierta.
 1. **`MenuPrincipal`** (`Assets/Scenes/MenuPrincipal.unity`) — Menú inicial con `MenuPrincipalController` y textos nativos `UI.Text`. `Iniciar juego > Jugar solo` enseña el título del capítulo 1 y carga `Nivel1`; si hay partida guardada, abre antes el panel **JUGAR** (Continuar y los capítulos a los que ya se ha llegado). Empezar el capítulo 1 reinicia el progreso de huevos.
 2. **`Nivel1`, el jardín** → 3. **`Nivel2`, el desierto** (jefe: Golem) → 4. **`Nivel3`, la cueva** (jefe: Planta) → final del capítulo 1 (`FinalDemo`) → título del capítulo 2.
    - `FinalDemo`: corte a negro, Oru camina sobre el agua y una boca de dientes se lo traga (13 s, `Escape` lo salta). Se monta por código con `OruFinal.fbx` y `AguaFinal.shader`. Para verlo sin jugar: en Play, `Herramientas > Probar final de la demo`.
@@ -127,7 +128,7 @@ Assets/
 ├── Materials/          # Pradera, Desierto, CuevaSuelo, IrisMaterial, MallaEstalactita, MallaBandera, etc.
 ├── Modelos 3D/         # blublu_personaje, Armas/blublu_espada.fbx, BossGolem/, BossPlanta/, Enemigos/, Decorado/ (piezas sueltas de vegetación, rocas y cristales)
 ├── Prefabs/            # Jugador, Enemigo_Basico_1, InsectoVolador, Comun/ (HuevoEscondido), Capitulo1/ a Capitulo8/ (mecanismos, enemigos y salas de jefe)
-├── Scenes/             # MenuPrincipal, Nivel1, Nivel2, Nivel3, Cap2_Garganta, Cap2_Estomago, Cap2_Nido, Cap2_Corazon, Cap3_Raices, Cap3_Tronco, Cap3_Profundo, Cap3_Arbol las de los capítulos 4 a 8 (apartado 2d), Historia_* (2e) y Anteriores/ (capítulo 1 de antes)
+├── Scenes/             # IntroEstudio, MenuPrincipal, Nivel1, Nivel2, Nivel3, Cap2_Garganta, Cap2_Estomago, Cap2_Nido, Cap2_Corazon, Cap3_Raices, Cap3_Tronco, Cap3_Profundo, Cap3_Arbol las de los capítulos 4 a 8 (apartado 2d), Historia_* (2e) y Anteriores/ (capítulo 1 de antes)
 ├── Scripts/
 │   ├── Capitulo1/                 # Ver apartado 2a
 │   ├── Capitulo2/                 # Ver apartado 2b
@@ -167,6 +168,7 @@ Assets/
 │       ├── IrisTransicion.cs      # Apertura y cierre de iris entre escenas
 │       ├── FinalDemo.cs           # Animación del final del capítulo 1, da paso al capítulo 2 (la lanza CambioNivel en la última bandera)
 │       ├── Entrada.cs             # Teclado, ratón y mando. Los demás scripts preguntan Entrada.Pulsada(Accion.Saltar)
+│       ├── IntroEstudio.cs        # Animación de indierocadevs al abrir el juego, antes del menú
 │       ├── EscenaHistoria.cs      # Escenas mudas entre capítulos (apartado 2e), con EscenaHistoriaActos.cs
 │       ├── PanelAjustes.cs        # Ajustes y controles, compartidos por el menú y la pausa
 │       ├── RegistroPruebas.cs     # Apuntes de las pruebas (apagado de fábrica)
