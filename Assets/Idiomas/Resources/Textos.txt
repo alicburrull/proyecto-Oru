@@ -1,0 +1,293 @@
+# Textos del juego. Tres columnas separadas por tabuladores: original, español (= si no cambia) e inglés. {Saltar}, {Atacar}... salen con el control de cada jugador.
+@historia	Hace mucho, los dinosaurios vivían bajo el cuidado de la Gran Madre, un ser colosal enterrado bajo el mundo. Su latido hacía crecer la hierba, correr los ríos y mantener unidas las montañas. Ya nadie la recuerda. Los dinosaurios que quedan creen que el mundo siempre estuvo ahí, y por eso no entienden por qué todo se apaga.\n\nEres Oru, un dinosaurio pequeño y ágil, de cola larga y ojos grandes. Despiertas solo, sin recordar de dónde vienes, con un único objeto contigo: un fragmento de cáscara que late muy suavemente.	Long ago, dinosaurs lived under the care of the Great Mother, a colossal being buried beneath the world. Her heartbeat made the grass grow and the rivers run, and it held the mountains together. Nobody remembers her now. The few dinosaurs left believe the world was always there, so they cannot understand why everything is going dark.\n\nYou are Oru, a small, nimble dinosaur with a long tail and big eyes. You wake up alone, with no memory of where you come from, carrying a single object: a piece of eggshell that beats very softly.
+@instr_base	<color=#FFBD4A><b>MOVIMIENTO</b></color>\n  • <b>{Izquierda} / {Derecha}</b>: Desplázate por el escenario.\n  • <b>{Saltar}</b>: Salta, y otra vez en el aire para el doble salto. Si sueltas pronto, el salto es más corto.\n  • <b>{Pausa}</b>: Pausa la partida. Los controles se cambian en AJUSTES.\n\n<color=#FFBD4A><b>COMBATE CON ESPADA</b></color>\n  • <b>{Atacar}</b>: Ataque rápido en el suelo.\n  • <b>{Cargado}</b>: Ataque cargado en giro, de gran daño y con tiempo de recarga.	<color=#FFBD4A><b>MOVEMENT</b></color>\n  • <b>{Izquierda} / {Derecha}</b>: Move around.\n  • <b>{Saltar}</b>: Jump, and press it again in mid-air to double jump. Let go early for a shorter jump.\n  • <b>{Pausa}</b>: Pause the game. You can change the controls in SETTINGS.\n\n<color=#FFBD4A><b>SWORD COMBAT</b></color>\n  • <b>{Atacar}</b>: Quick attack on the ground.\n  • <b>{Cargado}</b>: Spinning charged attack. It hits hard and needs time to recharge.
+@instr_aprendido	<color=#FFBD4A><b>LO QUE ORU HA APRENDIDO</b></color>	<color=#FFBD4A><b>WHAT ORU HAS LEARNED</b></color>
+@instr_nada	Nada todavía. Cada habilidad nueva se irá apuntando aquí.	Nothing yet. Every new ability will be written down here.
+@instr_final	<color=#FFBD4A><b>SUPERVIVENCIA Y MEJORAS</b></color>\n  • <b>Vida</b>: Empiezas con 5 marcas. Los orbes rojos que sueltan los enemigos te curan.\n  • <b>Huevos</b>: Hay tres escondidos en cada capítulo. Al reunir los tres, Oru mejora.\n  • <b>Meta</b>: Llega hasta la salida de cada nivel y derrota a los jefes que custodian el camino.	<color=#FFBD4A><b>SURVIVAL AND UPGRADES</b></color>\n  • <b>Health</b>: You start with 5 marks. Red orbs dropped by enemies heal you.\n  • <b>Eggs</b>: Three are hidden in every chapter. Collect all three and Oru gets stronger.\n  • <b>Goal</b>: Reach the exit of every level and defeat the bosses guarding the way.
+@hab_clavar	<b>Clavar la espada</b>: Salta contra una pared blanda sin soltar la dirección. <b>{Saltar}</b> salta; <b>{Abajo}</b> te suelta.	<b>Wall stab</b>: Jump against a soft wall and keep holding the direction. <b>{Saltar}</b> jumps off; <b>{Abajo}</b> lets go.
+@hab_picado	<b>Golpe en picado</b>: <b>{Atacar}</b> en el aire. Rebota en las burbujas y en los enemigos.	<b>Plunge attack</b>: <b>{Atacar}</b> in mid-air. Bounces on bubbles and enemies.
+@hab_cascara	<b>Encender la cáscara</b>: Mantén <b>{Cascara}</b>. Se gasta con el uso y se recupera al soltarla.	<b>Light the shell</b>: Hold <b>{Cascara}</b>. It runs out with use and refills when you let go.
+@hab_destello	<b>Destello</b>: <b>{Destello}</b> suelta la luz de golpe y gasta casi media cáscara.	<b>Flash</b>: <b>{Destello}</b> releases the light all at once and uses almost half the shell.
+@hab_nadar	<b>Nadar</b>: <b>{Saltar}</b> da una brazada, <b>{Abajo}</b> bucea y <b>{Atacar}</b> lanza una estocada.	<b>Swim</b>: <b>{Saltar}</b> strokes, <b>{Abajo}</b> dives and <b>{Atacar}</b> thrusts.
+@hab_marea	<b>Llamar a la marea</b>: Mantén <b>{Cascara}</b> y el agua sube. Al soltarla, baja.	<b>Call the tide</b>: Hold <b>{Cascara}</b> and the water rises. Let go and it drops.
+@hab_recordar	<b>Recordar</b>: Mantén <b>{Cascara}</b> para ver y pisar lo que había antes.	<b>Remember</b>: Hold <b>{Cascara}</b> to see and stand on what used to be there.
+@hab_latidos	<b>Dar el latido</b>: Pulsa <b>{Cascara}</b> y la Gran Madre respira.	<b>Give the heartbeat</b>: Press <b>{Cascara}</b> and the Great Mother breathes.
+NUEVA	=	NEW
+Habilidad nueva: la tienes en INSTRUCCIONES, en el menú de pausa.	=	New ability: you can find it in HOW TO PLAY, in the pause menu.
+La espada de Oru pega más fuerte.	=	Oru's sword hits harder.
+CORTEZA BLANDA	=	SOFT BARK
+Aquí también se clava la espada: salta contra la corteza sin soltar la dirección.	=	The sword sticks here too: jump against the bark and keep holding the direction.
+Oru, el último huevo	=	Oru, the Last Egg
+INICIAR JUEGO	=	START GAME
+HISTORIA	=	STORY
+LOGROS	=	ACHIEVEMENTS
+AJUSTES	=	SETTINGS
+INSTRUCCIONES	=	HOW TO PLAY
+SALIR	=	QUIT
+JUGAR SOLO	=	SINGLE PLAYER
+Aventura para un jugador	=	An adventure for one player
+JUGAR EN EQUIPO	=	CO-OP
+Modo cooperativo (próximamente)	=	Co-op mode (coming soon)
+JUGAR	=	PLAY
+CONTINUAR	=	CONTINUE
+VOLVER	=	BACK
+PAUSA	=	PAUSED
+REINICIAR NIVEL	=	RESTART LEVEL
+Vuelves al principio de este nivel	=	Go back to the start of this level
+VOLVER AL MENÚ	=	MAIN MENU
+Pierdes el progreso de esta partida	Pierdes el progreso de este nivel	You lose your progress in this level
+IDIOMA	=	LANGUAGE
+VOLUMEN GENERAL	=	MASTER VOLUME
+MÚSICA	=	MUSIC
+EFECTOS	=	SOUND EFFECTS
+BRILLO	=	BRIGHTNESS
+PANTALLA COMPLETA	=	FULL SCREEN
+CALIDAD GRÁFICA	=	GRAPHICS QUALITY
+VIBRACIÓN DEL MANDO	=	CONTROLLER VIBRATION
+No	=	Off
+Sí	=	On
+Baja	=	Low
+Media	=	Medium
+Alta	=	High
+CONTROLES	=	CONTROLS
+TECLA	=	KEY
+OTRA TECLA	=	OTHER KEY
+MANDO	=	CONTROLLER
+Izquierda	=	Left
+Derecha	=	Right
+Arriba	=	Up
+Abajo	=	Down
+Saltar y dar brazadas	=	Jump and swim
+Atacar	=	Attack
+Ataque cargado	=	Charged attack
+Encender la cáscara	=	Light the shell
+Destello	=	Flash
+Pausa	=	Pause
+Palanca izquierda\no cruceta	=	Left stick\nor D-pad
+RESTABLECER	=	RESET
+Pulsa…	=	Press…
+Elige una casilla y pulsa el control nuevo. Escape cancela y Suprimir la deja vacía.	=	Choose a box and press the new control. Escape cancels and Delete leaves it empty.
+CAPÍTULO {0}	=	CHAPTER {0}
+FIN DEL CAPÍTULO {0}	=	END OF CHAPTER {0}
+CONTINUARÁ	=	TO BE CONTINUED
+ORU, EL ÚLTIMO HUEVO	=	ORU, THE LAST EGG
+FIN	=	THE END
+RECORDAR	=	REMEMBER
+ESCAPE	=	ESCAPE
+RAÍCES	=	ROOTS
+MAREA	=	TIDE
+OLVIDO	=	OBLIVION
+LATIDO	=	HEARTBEAT
+DESPERTAR	=	AWAKENING
+EL ÚLTIMO HUEVO	=	THE LAST EGG
+Recordar	=	Remember
+Escape	=	Escape
+Raíces	=	Roots
+Marea	=	Tide
+Olvido	=	Oblivion
+Latido	=	Heartbeat
+Despertar	=	Awakening
+El último huevo	=	The Last Egg
+La pradera	=	The meadow
+El desierto	=	The desert
+La cueva	=	The cave
+La garganta	=	The throat
+El estómago	=	The stomach
+El nido robado	=	The stolen nest
+El corazón del gusano	=	The worm's heart
+El bosque enterrado	=	The buried forest
+El tronco hueco	=	The hollow trunk
+Las raíces profundas	=	The deep roots
+El primer árbol	=	The first tree
+La playa sin cielo	=	The skyless beach
+El arrecife de huesos	=	The reef of bones
+La fosa	=	The trench
+El fondo del mar	=	The bottom of the sea
+La pradera gris	=	The grey meadow
+El pueblo que no se acuerda	=	The village that forgot
+La página en blanco	=	The blank page
+El Olvido	=	The Oblivion
+Las venas	=	The veins
+Los pulmones	=	The lungs
+El corazón	=	The heart
+El temblor	=	The tremor
+La espalda	=	The back
+Las nubes	=	The clouds
+La cabeza	=	The head
+El camino de vuelta	=	The way back
+El nido	=	The nest
+VIDA	=	HEALTH
+HUEVOS	=	EGGS
+HUEVOS (+{0} ATQ)	=	EGGS (+{0} ATK)
+La Lamprea	=	The Lamprey
+El Indigesto	=	The Indigestible
+El Penúltimo	=	The Second-to-Last
+El Gusano	=	The Worm
+La Tejedora	=	The Weaver
+El Rey Hongo	=	The Mushroom King
+El Primer Árbol	=	The First Tree
+El Ermitaño	=	The Hermit
+La Medusa Madre	=	The Mother Jellyfish
+El Farol	=	The Lantern
+La Serpiente	=	The Serpent
+El Golem Roto	=	The Broken Golem
+La Estatua	=	The Statue
+El Borrador	=	The Eraser
+El Coágulo	=	The Clot
+HUEVO RESCATADO	=	EGG RESCUED
+Llevas {0} de {1} en este capítulo.	=	You have {0} of {1} in this chapter.
+NIDO COMPLETO	=	NEST COMPLETE
+Oru tiene una marca de vida más, para siempre.	=	Oru has one more health mark, forever.
+La cáscara aguanta más tiempo encendida, para siempre.	=	The shell stays lit for longer, forever.
+Te esperan al final del camino.	=	They are waiting for you at the end of the road.
+CLAVAR LA ESPADA	=	WALL STAB
+Salta contra una pared de carne y sigue pulsando para colgarte. Espacio salta desde ella; Abajo te suelta.	Salta contra una pared de carne sin soltar la dirección para colgarte. {Saltar} salta desde ella; {Abajo} te suelta.	Jump against a flesh wall and keep holding the direction to hang on. {Saltar} jumps off it; {Abajo} lets go.
+GOLPE EN PICADO	=	PLUNGE ATTACK
+En el aire, pulsa Retroceso para caer con la espada por delante. Rebotas en las burbujas y en los enemigos.	En el aire, pulsa {Atacar} para caer con la espada por delante. Rebotas en las burbujas y en los enemigos.	In mid-air, press {Atacar} to fall sword first. You bounce on bubbles and enemies.
+EL LATIDO	=	THE HEARTBEAT
+La cáscara se enciende con cada latido y enseña el camino. Salta cuando aparezca.	=	The shell lights up with every beat and shows the way. Jump when it appears.
+TRONCOS DORMIDOS	=	SLEEPING LOGS
+Viajan mientras les da la luz y vuelven a oscuras. Un capullo abierto también los mueve.	=	They travel while the light touches them and return in the dark. An open bud moves them too.
+PUERTAS DE RAÍCES	=	ROOT GATES
+Se abren cuando todos sus capullos están despiertos a la vez.	=	They open when all their buds are awake at the same time.
+SOMBRAS	=	SHADOWS
+La espada las atraviesa a oscuras. Enciende la cáscara para dejarlas quietas y golpea.	=	In the dark, the sword goes right through them. Light the shell to freeze them, then strike.
+ENCENDER LA CÁSCARA	=	LIGHT THE SHELL
+Mantén E para encender la cáscara. Las raíces crecen con la luz y se recogen a oscuras. La luz se gasta: suéltala para recuperarla.	Mantén {Cascara} para encender la cáscara. Las raíces crecen con la luz y se recogen a oscuras. Suéltala para recuperar la luz.	Hold {Cascara} to light the shell. Roots grow in the light and shrink in the dark. Let go to refill the light.
+DESTELLO	=	FLASH
+Pulsa Q para soltar un destello. Abre los capullos, que alumbran su sitio unos segundos aunque tú sigas a oscuras.	Pulsa {Destello} para soltar un destello. Abre los capullos, que alumbran su sitio unos segundos aunque tú sigas a oscuras.	Press {Destello} to release a flash. It opens buds, which light their spot for a few seconds while you stay in the dark.
+SETA BLANDA	=	SOFT MUSHROOM
+Rebota al caer encima. Con el golpe en picado te lanza mucho más alto.	=	You bounce when you land on it. A plunge attack sends you much higher.
+SETAS DE NOCHE	=	NIGHT MUSHROOMS
+Las setas azules solo aguantan a oscuras: si la cáscara está encendida cerca, se cierran.	=	Blue mushrooms only hold in the dark: if the shell is lit nearby, they close.
+LA CORRIENTE	=	THE CURRENT
+Con el agua alta, la corriente cierra el túnel. Suelta la cáscara para vaciarlo.	=	At high water, the current blocks the tunnel. Let go of the shell to drain it.
+LLAMAR A LA MAREA	=	CALL THE TIDE
+Mantén E: la cáscara tira del agua y la marea sube. Suéltala y el agua vuelve a bajar.	Mantén {Cascara}: la cáscara tira del agua y la marea sube. Suéltala y el agua vuelve a bajar.	Hold {Cascara}: the shell pulls the water and the tide rises. Let go and the water drops again.
+AGUANTAR EL AIRE	=	HOLD YOUR BREATH
+Aquí abajo se acaba. Las burbujas grandes de los respiraderos te lo devuelven.	=	Air runs out down here. The big bubbles from the vents give it back.
+LA LUZ LLAMA	=	THE LIGHT CALLS
+La cáscara alumbra el camino, pero los peces de la fosa van a por ella. A oscuras no te ven.	=	The shell lights the way, but the fish in the trench go after it. In the dark they can't see you.
+NADAR	=	SWIM
+Espacio da una brazada, Abajo bucea y Retroceso lanza una estocada. Desde la superficie, Espacio salta fuera del agua.	{Saltar} da una brazada, {Abajo} bucea y {Atacar} lanza una estocada. Desde la superficie, {Saltar} salta fuera del agua.	{Saltar} strokes, {Abajo} dives and {Atacar} thrusts. From the surface, {Saltar} leaps out of the water.
+LA MAREA	=	THE TIDE
+Sube y baja sola. Con marea baja se anda entre las pozas; con marea alta se llega nadando a lo más alto.	=	It rises and falls on its own. At low tide you walk between the pools; at high tide you can swim to the top.
+LA PÁGINA EN BLANCO	=	THE BLANK PAGE
+Lo que se pisa o se toca con la espada se pinta. Da un tajo para ver qué hay delante.	=	Whatever you step on or touch with the sword gets painted. Slash to see what lies ahead.
+ORU HA OLVIDADO EL DOBLE SALTO	=	ORU HAS FORGOTTEN THE DOUBLE JUMP
+ORU LO RECUERDA	=	ORU REMEMBERS
+Vuelve a pulsar Espacio en el aire.	Vuelve a pulsar {Saltar} en el aire.	Press {Saltar} again in mid-air.
+Mantén E: lo dibujado se vuelve de verdad.	Mantén {Cascara}: lo dibujado se vuelve de verdad.	Hold {Cascara}: what is drawn becomes real.
+La espada vuelve a pesar: Retroceso para golpear.	La espada vuelve a pesar: {Atacar} para golpear.	The sword feels heavy again: {Atacar} to strike.
+RECORDAR_PISTA	RECORDAR	REMEMBER
+Mantén E: la cáscara enseña cómo era este sitio. Lo que Oru recuerda se puede pisar.	Mantén {Cascara}: la cáscara enseña cómo era este sitio. Lo que Oru recuerda se puede pisar.	Hold {Cascara}: the shell shows what this place was like. Oru can stand on what he remembers.
+ANTES Y AHORA	=	THEN AND NOW
+Al recordar se van los escombros, pero también vuelven los que vivían aquí.	=	Remembering clears the rubble, but it also brings back those who lived here.
+LA TORRE	=	THE TOWER
+Salta mirando a un lado y gira en el aire hacia el otro.	=	Jump facing one way and turn around in mid-air.
+LO QUE NO SE MIRA	=	WHAT YOU DON'T LOOK AT
+Cada losa tiene un ojo: solo existe mientras Oru mira hacia el mismo lado.	=	Every slab has an eye: it only exists while Oru looks the same way.
+LAS ESTATUAS	=	THE STATUES
+No se mueven mientras Oru las mira. No les des la espalda.	=	They don't move while Oru looks at them. Don't turn your back on them.
+LA CORRIENTE DE AIRE	=	THE AIR CURRENT
+Con el aire entrando, la columna te sube. Al soltarlo, te baja.	=	While air flows in, the column lifts you. When it flows out, it pulls you down.
+DAR EL LATIDO	=	GIVE THE HEARTBEAT
+Pulsa E: la cáscara da un latido y la Gran Madre respira. Una vez coge aire; la siguiente, lo suelta.	Pulsa {Cascara}: la cáscara da un latido y la Gran Madre respira. Una vez coge aire; la siguiente, lo suelta.	Press {Cascara}: the shell beats and the Great Mother breathes. One beat breathes in; the next breathes out.
+EL LATIDO DE LA GRAN MADRE	=	THE GREAT MOTHER'S HEARTBEAT
+Todo se mueve con cada latido. Escúchalo antes de saltar.	Todo se mueve con cada latido. Míralo antes de saltar.	Everything moves with each beat. Watch it before you jump.
+LA ESPALDA	=	THE BACK
+La Gran Madre camina y todo se ladea. Salta cuando la cuesta te ayude.	=	The Great Mother is walking and everything tilts. Jump when the slope helps you.
+LAS NUBES	=	THE CLOUDS
+Aguantan poco. El viento empuja: contra él se salta corto, a favor se salta largo.	=	They don't hold for long. The wind pushes: jump short against it, long with it.
+La Gran Madre se mueve y la tierra se parte. Lo que tiembla bajo los pies está a punto de caer.	=	The Great Mother moves and the ground splits. Whatever shakes under your feet is about to fall.
+EL CAMINO DE VUELTA	=	THE WAY BACK
+Todo está vivo otra vez. La cáscara, en cambio, se va apagando.	=	Everything is alive again. The shell, though, is fading.
+SIN LA CÁSCARA	=	WITHOUT THE SHELL
+Ya casi no da luz. Solo queda saltar y la espada, como al principio.	=	It barely glows now. Only jumping and the sword are left, just like at the start.
+{0} de {1} conseguidos	=	{0} of {1} unlocked
+BRONCE	=	BRONZE
+PLATA	=	SILVER
+ORO	=	GOLD
+PLATINO	=	PLATINUM
+LOGRO DE BRONCE	=	BRONZE ACHIEVEMENT
+LOGRO DE PLATA	=	SILVER ACHIEVEMENT
+LOGRO DE ORO	=	GOLD ACHIEVEMENT
+LOGRO DE PLATINO	=	PLATINUM ACHIEVEMENT
+Primer tajo	=	First cut
+Derrota a tu primer enemigo.	=	Defeat your first enemy.
+Algo late dentro	=	Something's beating inside
+Recoge tu primer huevo de dinosaurio.	=	Pick up your first dinosaur egg.
+Adiós, pradera	=	So long, meadow
+Supera el Nivel 1.	=	Complete Level 1.
+Peonza	=	Spinning top
+Golpea a un enemigo con el ataque cargado.	=	Hit an enemy with the charged attack.
+Tirita	=	Band-aid
+Cúrate con un orbe rojo.	=	Heal with a red orb.
+Vuelta al cascarón	=	Back in the shell
+Muere por primera vez.	=	Die for the first time.
+Montón de piedras	=	Pile of rocks
+Derrota al Golem.	=	Defeat the Golem.
+Poda radical	=	Radical pruning
+Derrota a la Planta Carnívora.	=	Defeat the Carnivorous Plant.
+Nido completo	=	Full nest
+Reúne los 3 huevos en una misma partida.	Reúne los 3 huevos del capítulo 1 en una misma partida.	Collect the 3 eggs of chapter 1 in a single run.
+Control de plagas	=	Pest control
+Derrota a 25 enemigos en total.	=	Defeat 25 enemies in total.
+Por los pelos	=	By a whisker
+Derrota a un jefe con una sola marca de vida.	=	Defeat a boss with a single health mark left.
+Termina el capítulo 1.	=	Finish chapter 1.
+De un tirón	=	In one go
+Termina el capítulo 1 sin morir ni una vez.	=	Finish chapter 1 without dying once.
+Ni un rasguño	=	Not a scratch
+Derrota a un jefe sin recibir ni un golpe en todo el nivel.	=	Defeat a boss without taking a hit in the whole level.
+Intocable	=	Untouchable
+Termina el juego entero sin que te golpeen ni una sola vez.	=	Finish the whole game without being hit once.
+Mala digestión	=	Upset stomach
+Termina el capítulo 2.	=	Finish chapter 2.
+Echar raíces	=	Putting down roots
+Termina el capítulo 3.	=	Finish chapter 3.
+A contracorriente	=	Against the current
+Termina el capítulo 4.	=	Finish chapter 4.
+En la punta de la lengua	=	On the tip of my tongue
+Termina el capítulo 5.	=	Finish chapter 5.
+De todo corazón	=	Wholeheartedly
+Termina el capítulo 6.	=	Finish chapter 6.
+Matar el gusanillo	=	Worming out of it
+Termina el capítulo 7.	=	Finish chapter 7.
+Ya no eres el último	=	Not the last anymore
+Termina el capítulo 8.	=	Finish chapter 8.
+Chincheta	=	Thumbtack
+Cuélgate de una pared con la espada.	=	Hang from a wall with the sword.
+El suelo es lava	=	The floor is lava
+Rebota 5 veces seguidas con el golpe en picado sin tocar el suelo.	=	Bounce 5 times in a row with the plunge attack without touching the ground.
+Sonríe a la cámara	=	Say cheese
+Suelta tu primer destello.	=	Release your first flash.
+Última bocanada	=	Last gasp
+Coge aire cuando estás a punto de quedarte sin él.	=	Catch your breath when you are about to run out of it.
+Marcapasos	=	Pacemaker
+Da 40 latidos con la cáscara.	=	Give 40 heartbeats with the shell.
+Sin masticar	=	Swallowed whole
+Escapa por la garganta del gusano sin que te toque nada.	=	Escape through the worm's throat without being touched.
+Un, dos, tres, piedra	=	Red light, green light
+Llega hasta La Estatua sin que nada te golpee en el pueblo.	=	Reach The Statue without taking a hit in the village.
+Hermano mayor	=	Big brother
+Devuélvele el recuerdo a El Penúltimo.	=	Give The Second-to-Last his memory back.
+Me suena de algo	=	Rings a bell
+Encuentra todos los recuerdos del capítulo 1.	=	Find every memory in chapter 1.
+Huevera	=	A dozen
+Rescata 12 huevos.	=	Rescue 12 eggs.
+Familia numerosa	=	Big family
+Rescata los 24 huevos.	=	Rescue all 24 eggs.
+MOVERSE Y SALTAR	=	MOVE AND JUMP
+{Izquierda} y {Derecha} para andar. {Saltar} para saltar; otra vez en el aire para llegar más alto.	=	{Izquierda} and {Derecha} to walk. {Saltar} to jump; press it again in mid-air to go higher.
+LA ESPADA	=	THE SWORD
+{Atacar} da un tajo. {Cargado} da uno más lento que pega mucho más fuerte.	=	{Atacar} is a quick slash. {Cargado} is slower but hits much harder.
+MATOJOS	=	TUMBLEWEEDS
+Los empuja el viento. Sáltalos o córtalos de un tajo.	=	The wind pushes them. Jump over them or cut them with a slash.
+LOSAS AGRIETADAS	=	CRACKED SLABS
+Aguantan un momento. No te quedes encima.	=	They hold for a moment. Don't stay on them.
+VIENTO DE CARA	=	HEADWIND
+Sopla a ratos. Espera a que pare para saltar.	=	It blows now and then. Wait for it to stop before you jump.
+CRISTALES DORMIDOS	=	SLEEPING CRYSTALS
+Dale un golpe al cristal apagado: tiende un puente que dura unos segundos.	=	Hit the dark crystal: it lays a bridge that lasts a few seconds.
+{Pausa}: saltar la escena	=	{Pausa}: skip scene

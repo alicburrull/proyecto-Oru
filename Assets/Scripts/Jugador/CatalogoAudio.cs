@@ -60,6 +60,21 @@ public class CatalogoAudio : ScriptableObject
     public AudioClip plantaDanio;
     public AudioClip plantaMuerte;
 
+    [Header("Final de la demo")]
+    [Tooltip("Pisadas de Oru sobre el agua: se alternan entre pie izquierdo y derecho.")]
+    public AudioClip finalGota1;
+    public AudioClip finalGota2;
+    public AudioClip finalBocaAbre;
+    [Tooltip("El golpe cae a los 0,2 s del clip, cuando los dientes se juntan.")]
+    public AudioClip finalBocaCierra;
+
+    [Header("Logros")]
+    [Tooltip("Suenan con el aviso de cada logro. Para cambiarlos basta con arrastrar aquí otro clip.")]
+    public AudioClip logroBronce;
+    public AudioClip logroPlata;
+    public AudioClip logroOro;
+    public AudioClip logroPlatino;
+
     [Header("Volúmenes globales")]
     [Range(0f, 1f)] public float volumenMusicaFondo = 0.24f;
     [Range(0f, 1f)] public float volumenAmbienteCueva = 0.34f;
@@ -77,4 +92,7 @@ public class CatalogoAudio : ScriptableObject
     [Range(0f, 1f)] public float volumenPlantaDanio = 0.85f;
     [Range(0f, 1f)] public float volumenPlantaMuerte = 0.95f;
     [Range(0f, 1f)] public float volumenEstalactita = 0.30f;
+    [Range(0f, 1f)] public float volumenFinalGota = 0.70f;
+    [Range(0f, 1f)] public float volumenFinalBoca = 0.90f;
+    [Range(0f, 1f)] public float volumenLogro = 0.85f;
 }

@@ -17,5 +17,101 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Nivel3.unity
     guid: 3e3c6a48c2d117e41b4a9de5cd40decc
+  - enabled: 1
+    path: Assets/Scenes/Cap2_Garganta.unity
+    guid: 1ddc8c339b7634cf58c57625a2abf624
+  - enabled: 1
+    path: Assets/Scenes/Cap2_Estomago.unity
+    guid: 8ef2d24501fff4bbebcc271d48dd71d4
+  - enabled: 1
+    path: Assets/Scenes/Cap2_Nido.unity
+    guid: 8ed61866a814d42c7b61c1d308ff5faf
+  - enabled: 1
+    path: Assets/Scenes/Cap2_Corazon.unity
+    guid: 9224c59403a0c4958bf450c1a82cb22a
+  - enabled: 1
+    path: Assets/Scenes/Cap3_Raices.unity
+    guid: fc5a955da309c4b6396f04ab261bb655
+  - enabled: 1
+    path: Assets/Scenes/Cap3_Tronco.unity
+    guid: a9d7b9377331b4391bf912a390e16ad2
+  - enabled: 1
+    path: Assets/Scenes/Cap3_Profundo.unity
+    guid: f6a0bcc3945664dfba34f0deeae460ba
+  - enabled: 1
+    path: Assets/Scenes/Cap3_Arbol.unity
+    guid: 26e809dbdf8d8449092c95450c528a4c
+  - enabled: 1
+    path: Assets/Scenes/Cap4_Playa.unity
+    guid: 450dbff275f3845b7ab3e97f94dadff5
+  - enabled: 1
+    path: Assets/Scenes/Cap4_Arrecife.unity
+    guid: 87752d7c55ecf4d35836aaab0a409233
+  - enabled: 1
+    path: Assets/Scenes/Cap4_Fosa.unity
+    guid: 927265a66aeaa418f8343d6b18bce1a6
+  - enabled: 1
+    path: Assets/Scenes/Cap4_Fondo.unity
+    guid: 0bf739fd21ed64321afa444265277251
+  - enabled: 1
+    path: Assets/Scenes/Cap5_Pradera.unity
+    guid: 50a462376376244689548ac59e055b9a
+  - enabled: 1
+    path: Assets/Scenes/Cap5_Pueblo.unity
+    guid: 8e67bc9d6579a4bd4bdd9b0605367175
+  - enabled: 1
+    path: Assets/Scenes/Cap5_Papel.unity
+    guid: ff8d8e10b2ad84df78af19975f04f234
+  - enabled: 1
+    path: Assets/Scenes/Cap5_Olvido.unity
+    guid: 5de0e65dc7cf5411fb13bdb6fc06d968
+  - enabled: 1
+    path: Assets/Scenes/Cap6_Venas.unity
+    guid: 2a1069a2ff5654ea6b4b11e64b3f19aa
+  - enabled: 1
+    path: Assets/Scenes/Cap6_Pulmones.unity
+    guid: 24b870cfc660248f4937f491680d3bb6
+  - enabled: 1
+    path: Assets/Scenes/Cap6_Corazon.unity
+    guid: e786ebad1bc304f2a9bd24cde41a6218
+  - enabled: 1
+    path: Assets/Scenes/Cap7_Temblor.unity
+    guid: 5309c20f5e9ce441390ffaa2274fa64e
+  - enabled: 1
+    path: Assets/Scenes/Cap7_Espalda.unity
+    guid: b1175d8f923ff4315b6b4fabc7ef98ad
+  - enabled: 1
+    path: Assets/Scenes/Cap7_Nubes.unity
+    guid: 58855c2e6b8004220a2cc2f4cdbd9c66
+  - enabled: 1
+    path: Assets/Scenes/Cap7_Gusano.unity
+    guid: f32479856768e4f9496ef2120ad44581
+  - enabled: 1
+    path: Assets/Scenes/Cap8_Camino.unity
+    guid: 71b138ddd28f54df28913953353d8dfb
+  - enabled: 1
+    path: Assets/Scenes/Cap8_Nido.unity
+    guid: 5ccf9ceb68b7e43b993f7d06918ad15c
+  - enabled: 1
+    path: Assets/Scenes/Historia_1.unity
+    guid: bd79dedce958544eb9f324391100d53a
+  - enabled: 1
+    path: Assets/Scenes/Historia_4.unity
+    guid: 3dbe366fcf8e2492d97d77fb4669eac0
+  - enabled: 1
+    path: Assets/Scenes/Historia_3.unity
+    guid: f3f335a4bd27e488baeddacd6caf2148
+  - enabled: 1
+    path: Assets/Scenes/Historia_5.unity
+    guid: 5df24898fffc14a468fe8b3f8f42c742
+  - enabled: 1
+    path: Assets/Scenes/Historia_6.unity
+    guid: 6ef98c2624d1043659b689c7939919ff
+  - enabled: 1
+    path: Assets/Scenes/Historia_7.unity
+    guid: 2120ccd5df5704cda9784d0f7fa3680a
+  - enabled: 1
+    path: Assets/Scenes/Historia_8.unity
+    guid: 12509d87d215d4a1a9b1e3462f5f9a6b
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}

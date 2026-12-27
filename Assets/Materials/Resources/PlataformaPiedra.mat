@@ -1,0 +1,59 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: PlataformaPiedra
+  m_Shader: {fileID: 4800000, guid: a30302e70a65bc7c099519b5c431fa84, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _LadoMap:
+        m_Texture: {fileID: 2800000, guid: b4ea6579fa1dd70d849109d550bbd615, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _LadoNormal:
+        m_Texture: {fileID: 2800000, guid: 48659ad2b08d2158be871064c3f9f383, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _TopeMap:
+        m_Texture: {fileID: 2800000, guid: eeee10a74c3876c296a4a2e2c34d20e3, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _TopeNormal:
+        m_Texture: {fileID: 2800000, guid: 7e454df0b881c6deabfeeebcf697ac8e, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _Cuelga: 0.34
+    - _FondoFuerza: 0
+    - _FrenteFuerza: 0
+    - _Hondo: 0
+    - _LadoEscala: 2.2
+    - _Manchas: 0.35
+    - _Relieve: 1
+    - _Suavidad: 0.08
+    - _Tapa: 0
+    - _TopeEscala: 3.4
+    m_Colors:
+    - _FondoColor: {r: 0.012, g: 0.03, b: 0.018, a: 1}
+    - _LadoColor: {r: 0.95, g: 0.97, b: 1, a: 1}
+    - _TopeColor: {r: 0.8, g: 0.86, b: 0.74, a: 1}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1

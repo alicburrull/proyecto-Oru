@@ -60,7 +60,7 @@ public class BarraVidaBossHUD : MonoBehaviour
         tituloRt.sizeDelta = new Vector2(-24f, 22f);
 
         textoNombre = tituloObj.AddComponent<Text>();
-        textoNombre.text = nombreBoss.ToUpperInvariant();
+        textoNombre.text = Textos.De(nombreBoss).ToUpperInvariant();
         textoNombre.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
         textoNombre.fontSize = 15;
         textoNombre.fontStyle = FontStyle.Bold;

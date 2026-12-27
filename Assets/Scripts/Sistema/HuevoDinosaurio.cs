@@ -3,7 +3,7 @@ using UnityEngine;
 
 /// <summary>
 /// Huevo de dinosaurio pequeño dropeado al romper una caja especial.
-/// Emite luces azules muy suaves y otorga +1 de daño al jugador al recogerlo.
+/// Emite luces azules muy suaves. Al reunir los tres, Oru pega más fuerte (GestorHuevosMejora).
 /// </summary>
 public class HuevoDinosaurio : MonoBehaviour
 {

@@ -11,6 +11,7 @@ public class IrisTransicion : MonoBehaviour
 
     private Material material;
     private bool cerrando = false;
+    public bool EstaCerrando => cerrando;
     private static readonly int RadioID = Shader.PropertyToID("_Radio");
 
     void Awake()

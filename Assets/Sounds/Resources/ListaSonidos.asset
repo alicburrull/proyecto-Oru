@@ -1,0 +1,505 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9bada96e6eb8f7148515658204a1542b, type: 3}
+  m_Name: ListaSonidos
+  m_EditorClassIdentifier: Assembly-CSharp::ListaSonidos
+  sonidos:
+  - clip: {fileID: 8300000, guid: f100a000000040008000000000000010, type: 3}
+    nombre: 
+    grupo: Oru
+    queEs: Salto
+    cuandoSuena: Al saltar
+    nuevo: 0
+    suena: 1
+  - clip: {fileID: 8300000, guid: f100a000000040008000000000000011, type: 3}
+    nombre: 
+    grupo: Oru
+    queEs: Doble salto
+    cuandoSuena: Al saltar otra vez en el aire
+    nuevo: 0
+    suena: 1
+  - clip: {fileID: 8300000, guid: e1a7d20bec4302445a233c695b7db298, type: 3}
+    nombre: 
+    grupo: Oru
+    queEs: Pasos en la hierba
+    cuandoSuena: En bucle mientras corres por el Nivel 1
+    nuevo: 0
+    suena: 1
+  - clip: {fileID: 8300000, guid: b09b013f2add8784e817b62743ea7000, type: 3}
+    nombre: 
+    grupo: Oru
+    queEs: Pasos en la arena
+    cuandoSuena: "Al correr por los niveles 2 y 3 (en la cueva, m\xE1s grave)"
+    nuevo: 0
+    suena: 1
+  - clip: {fileID: 8300000, guid: 5bc4fff85b51945b789936f1167e3025, type: 3}
+    nombre: 
+    grupo: Oru
+    queEs: Pasos en la carne
+    cuandoSuena: "Al correr por el cap\xEDtulo 2: tres por segundo"
+    nuevo: 1
+    suena: 0
+  - clip: {fileID: 8300000, guid: 5db468a4a5aa171498e8025d0c88b710, type: 3}
+    nombre: 
+    grupo: Oru
+    queEs: Espadazo 1
+    cuandoSuena: "Ataque r\xE1pido (se turna con el 2)"
+    nuevo: 0
+    suena: 1
+  - clip: {fileID: 8300000, guid: 52fcceef2ca11e948a2893dafcbe5a76, type: 3}
+    nombre: 
+    grupo: Oru
+    queEs: Espadazo 2
+    cuandoSuena: "Ataque r\xE1pido (se turna con el 1)"
+    nuevo: 0
+    suena: 1
+  - clip: {fileID: 8300000, guid: 69cbf5ef3d853a142b96a39c923b57ff, type: 3}
+    nombre: 
+    grupo: Oru
+    queEs: Ataque cargado
+    cuandoSuena: "El giro de 360\xB0"
+    nuevo: 0
+    suena: 1
+  - clip: {fileID: 8300000, guid: f100a000000040008000000000000012, type: 3}
+    nombre: 
+    grupo: Oru
+    queEs: Oru recibe un golpe
+    cuandoSuena: Cada vez que pierdes vida
+    nuevo: 0
+    suena: 1
+  - clip: {fileID: 8300000, guid: f100a000000040008000000000000013, type: 3}
+    nombre: 
+    grupo: Oru
+    queEs: "Curaci\xF3n"
+    cuandoSuena: Al coger un orbe rojo
+    nuevo: 0
+    suena: 1
+  - clip: {fileID: 8300000, guid: 6888cde5a8c884929aa6b4b87775de75, type: 3}
+    nombre: 
+    grupo: Oru
+    queEs: Clavar la espada
+    cuandoSuena: Al engancharte a una pared de carne
+    nuevo: 1
+    suena: 0
+  - clip: {fileID: 8300000, guid: b7a7dd374f29c40b8a19f0b4a66eceb3, type: 3}
+    nombre: 
+    grupo: Oru
+    queEs: "Ca\xEDda en picado"
+    cuandoSuena: Al lanzarte hacia abajo con la espada
+    nuevo: 1
+    suena: 0
+  - clip: {fileID: 8300000, guid: 979937ec506c6451dbea15628cdd99be, type: 3}
+    nombre: 
+    grupo: Oru
+    queEs: Picado contra el suelo
+    cuandoSuena: Si el picado no le da a nada
+    nuevo: 1
+    suena: 0
+  - clip: {fileID: 8300000, guid: cc1654be1e6ae49cc9ce1cb325d2e172, type: 3}
+    nombre: 
+    grupo: Oru
+    queEs: Rebote
+    cuandoSuena: Al rebotar en un enemigo o una burbuja
+    nuevo: 1
+    suena: 0
+  - clip: {fileID: 8300000, guid: f200b000000040008000000000000010, type: 3}
+    nombre: 
+    grupo: "M\xFAsica"
+    queEs: "M\xFAsica del men\xFA"
+    cuandoSuena: "Men\xFA principal"
+    nuevo: 0
+    suena: 1
+  - clip: {fileID: 8300000, guid: f200b000000040008000000000000011, type: 3}
+    nombre: 
+    grupo: "M\xFAsica"
+    queEs: "M\xFAsica de la pradera"
+    cuandoSuena: Nivel 1
+    nuevo: 0
+    suena: 1
+  - clip: {fileID: 8300000, guid: f200b000000040008000000000000012, type: 3}
+    nombre: 
+    grupo: "M\xFAsica"
+    queEs: "M\xFAsica del desierto"
+    cuandoSuena: Nivel 2
+    nuevo: 0
+    suena: 1
+  - clip: {fileID: 8300000, guid: f200b000000040008000000000000013, type: 3}
+    nombre: 
+    grupo: "M\xFAsica"
+    queEs: "M\xFAsica de la cueva"
+    cuandoSuena: Nivel 3
+    nuevo: 0
+    suena: 1
+  - clip: {fileID: 8300000, guid: 520d8c239abc64049abbd8924dae9dc2, type: 3}
+    nombre: 
+    grupo: "M\xFAsica"
+    queEs: "M\xFAsica de la garganta"
+    cuandoSuena: "Todo el nivel. Lleva su propio tambor de coraz\xF3n"
+    nuevo: 1
+    suena: 1
+  - clip: {fileID: 8300000, guid: 512d6ed2f39fe47879542ed23ad163aa, type: 3}
+    nombre: 
+    grupo: "M\xFAsica"
+    queEs: "M\xFAsica del est\xF3mago"
+    cuandoSuena: "Todo el nivel. Lleva tambor de coraz\xF3n y burbujas"
+    nuevo: 1
+    suena: 1
+  - clip: {fileID: 8300000, guid: 7d40ed6a5422b4cdc969b3c6afa825d0, type: 3}
+    nombre: 
+    grupo: "M\xFAsica"
+    queEs: "M\xFAsica del nido"
+    cuandoSuena: "Todo el nivel. Caja de m\xFAsica, sin tambor"
+    nuevo: 1
+    suena: 1
+  - clip: {fileID: 8300000, guid: 3ac29cf58900c40ada79056698fba76e, type: 3}
+    nombre: 
+    grupo: "M\xFAsica"
+    queEs: La nana del huevo
+    cuandoSuena: "Escenas mudas entre cap\xEDtulos. Su melod\xEDa sale en todas las dem\xE1s"
+    nuevo: 1
+    suena: 1
+  - clip: {fileID: 8300000, guid: 0b8a33ec3ca3e4135b9ebd0145c09b6b, type: 3}
+    nombre: 
+    grupo: "M\xFAsica"
+    queEs: "Ra\xEDces"
+    cuandoSuena: "Cap\xEDtulo 3, los tres niveles"
+    nuevo: 1
+    suena: 1
+  - clip: {fileID: 8300000, guid: 1b277425a5507459a8172db670e2c55d, type: 3}
+    nombre: 
+    grupo: "M\xFAsica"
+    queEs: "El primer \xE1rbol"
+    cuandoSuena: "Cap\xEDtulo 3, jefe final"
+    nuevo: 1
+    suena: 1
+  - clip: {fileID: 8300000, guid: 5cfd8783e9e20400e94382071565dae7, type: 3}
+    nombre: 
+    grupo: "M\xFAsica"
+    queEs: Marea
+    cuandoSuena: "Cap\xEDtulo 4, los tres niveles"
+    nuevo: 1
+    suena: 1
+  - clip: {fileID: 8300000, guid: 592361bb8b7544502928cad0d53ba33c, type: 3}
+    nombre: 
+    grupo: "M\xFAsica"
+    queEs: La Serpiente
+    cuandoSuena: "Cap\xEDtulo 4, jefe final"
+    nuevo: 1
+    suena: 1
+  - clip: {fileID: 8300000, guid: 3ba43a555f5fd4ca99e0a001840b6ef3, type: 3}
+    nombre: 
+    grupo: "M\xFAsica"
+    queEs: Olvido
+    cuandoSuena: "Cap\xEDtulo 5, los tres niveles. A la nana le faltan notas"
+    nuevo: 1
+    suena: 1
+  - clip: {fileID: 8300000, guid: 0bc434dfdca124202adb63204f4dc106, type: 3}
+    nombre: 
+    grupo: "M\xFAsica"
+    queEs: El Olvido
+    cuandoSuena: "Cap\xEDtulo 5, jefe final"
+    nuevo: 1
+    suena: 1
+  - clip: {fileID: 8300000, guid: e8a10cde931d64254beb874e1d3c2879, type: 3}
+    nombre: 
+    grupo: "M\xFAsica"
+    queEs: Latido
+    cuandoSuena: "Cap\xEDtulo 6, venas y pulmones"
+    nuevo: 1
+    suena: 1
+  - clip: {fileID: 8300000, guid: d4c1de20df24341469b0893a00db80b1, type: 3}
+    nombre: 
+    grupo: "M\xFAsica"
+    queEs: "El Co\xE1gulo"
+    cuandoSuena: "Cap\xEDtulo 6, jefe final"
+    nuevo: 1
+    suena: 1
+  - clip: {fileID: 8300000, guid: 6b577f1dba58e4aceaa5b35da065b07b, type: 3}
+    nombre: 
+    grupo: "M\xFAsica"
+    queEs: Despertar
+    cuandoSuena: "Cap\xEDtulo 7, los tres niveles"
+    nuevo: 1
+    suena: 1
+  - clip: {fileID: 8300000, guid: d3238af41542e401fba4940d30da49d2, type: 3}
+    nombre: 
+    grupo: "M\xFAsica"
+    queEs: El Gusano
+    cuandoSuena: "Cap\xEDtulo 7, jefe final"
+    nuevo: 1
+    suena: 1
+  - clip: {fileID: 8300000, guid: 236be5162bfb441f090017cbb656fb9c, type: 3}
+    nombre: 
+    grupo: "M\xFAsica"
+    queEs: El camino de vuelta
+    cuandoSuena: "Cap\xEDtulo 8, el camino"
+    nuevo: 1
+    suena: 1
+  - clip: {fileID: 8300000, guid: aeb837dcb4715455fb56773a5971334a, type: 3}
+    nombre: 
+    grupo: "M\xFAsica"
+    queEs: El nido
+    cuandoSuena: "Cap\xEDtulo 8, el final"
+    nuevo: 1
+    suena: 1
+  - clip: {fileID: 8300000, guid: be51e05ae4fa9354ca9f858899a6f849, type: 3}
+    nombre: 
+    grupo: "Men\xFA y avisos"
+    queEs: "Bot\xF3n del men\xFA"
+    cuandoSuena: "Al pasar por encima de un bot\xF3n y al pulsarlo"
+    nuevo: 0
+    suena: 1
+  - clip: {fileID: 0}
+    nombre: ClickNeutroUI
+    grupo: "Men\xFA y avisos"
+    queEs: "Clic del men\xFA principal"
+    cuandoSuena: "Al pulsar un bot\xF3n, a la vez que el anterior"
+    nuevo: 0
+    suena: 1
+  - clip: {fileID: 0}
+    nombre: VolverNeutroUI
+    grupo: "Men\xFA y avisos"
+    queEs: "Volver en el men\xFA principal"
+    cuandoSuena: Al pulsar Volver
+    nuevo: 0
+    suena: 1
+  - clip: {fileID: 0}
+    nombre: ClickPausa
+    grupo: "Men\xFA y avisos"
+    queEs: "Clic del men\xFA de pausa"
+    cuandoSuena: "Al pulsar un bot\xF3n en la pausa"
+    nuevo: 1
+    suena: 1
+  - clip: {fileID: 0}
+    nombre: VolverPausa
+    grupo: "Men\xFA y avisos"
+    queEs: Volver en la pausa
+    cuandoSuena: Al pulsar Volver en la pausa
+    nuevo: 1
+    suena: 1
+  - clip: {fileID: 8300000, guid: 1a26a672ca5b38348865635050f553d7, type: 3}
+    nombre: 
+    grupo: "Men\xFA y avisos"
+    queEs: Huevo recogido
+    cuandoSuena: Al coger un huevo de dinosaurio
+    nuevo: 0
+    suena: 1
+  - clip: {fileID: 8300000, guid: f100a000000040008000000000000018, type: 3}
+    nombre: 
+    grupo: "Men\xFA y avisos"
+    queEs: Bandera
+    cuandoSuena: "Al terminar un nivel del cap\xEDtulo 1"
+    nuevo: 0
+    suena: 1
+  - clip: {fileID: 8300000, guid: eefa65fbfacbb499bbf59ebf5ed27fc5, type: 3}
+    nombre: 
+    grupo: "Men\xFA y avisos"
+    queEs: "Latido del t\xEDtulo"
+    cuandoSuena: "Con las tarjetas de Cap\xEDtulo 1, Cap\xEDtulo 2 y Continuar\xE1"
+    nuevo: 1
+    suena: 0
+  - clip: {fileID: 8300000, guid: d7b344ad0e4ef498eaa2b0b8db201f82, type: 3}
+    nombre: 
+    grupo: "Cap\xEDtulo 2 \xB7 La garganta"
+    queEs: Dientes que caen
+    cuandoSuena: Tres hileras, un golpe cada 3,5 segundos cada una
+    nuevo: 1
+    suena: 0
+  - clip: {fileID: 8300000, guid: ba2267fc588d14265ad573e6ec198e72, type: 3}
+    nombre: 
+    grupo: "Cap\xEDtulo 2 \xB7 La garganta"
+    queEs: Anillo de carne
+    cuandoSuena: "Al cerrarse cada anillo del pozo. Tambi\xE9n al abrirse la salida de cada nivel y al empezar a subir el \xE1cido"
+    nuevo: 1
+    suena: 0
+  - clip: {fileID: 8300000, guid: e3f098a86558d4dcd8732c6482bb3c60, type: 3}
+    nombre: 
+    grupo: "Cap\xEDtulo 2 \xB7 La garganta"
+    queEs: Sanguijuela
+    cuandoSuena: Al soltarse del techo y al caer al suelo
+    nuevo: 1
+    suena: 0
+  - clip: {fileID: 8300000, guid: 8dcde215803ab423ab021ffd0cc66bb6, type: 3}
+    nombre: 
+    grupo: "Cap\xEDtulo 2 \xB7 El est\xF3mago"
+    queEs: "Quemadura de \xE1cido"
+    cuandoSuena: "Al tocar el \xE1cido"
+    nuevo: 1
+    suena: 0
+  - clip: {fileID: 8300000, guid: 980cc678c13194f8ca4e2ed1fa66d84f, type: 3}
+    nombre: 
+    grupo: "Cap\xEDtulo 2 \xB7 El est\xF3mago"
+    queEs: Burbuja que estalla
+    cuandoSuena: "Fuerte si la rompes t\xFA, flojo si estalla sola"
+    nuevo: 1
+    suena: 0
+  - clip: {fileID: 8300000, guid: 9dda2f9a074fd42ea9547573b39be7a1, type: 3}
+    nombre: 
+    grupo: "Cap\xEDtulo 2 \xB7 El est\xF3mago"
+    queEs: "Caparaz\xF3n de la babosa"
+    cuandoSuena: "Cuando la espada rebota sin hacerle da\xF1o"
+    nuevo: 1
+    suena: 0
+  - clip: {fileID: 8300000, guid: 7206393cb84e148cd9a5cd73f8a59729, type: 3}
+    nombre: 
+    grupo: "Cap\xEDtulo 2 \xB7 El nido robado"
+    queEs: "Latido de la c\xE1scara"
+    cuandoSuena: 'Cada 2,4 segundos durante todo el nivel: marca las plataformas'
+    nuevo: 1
+    suena: 0
+  - clip: {fileID: 8300000, guid: 094e51c27c4fe446598c2ca4d0ac3f6a, type: 3}
+    nombre: 
+    grupo: "Cap\xEDtulo 2 \xB7 El nido robado"
+    queEs: Huevo que se enciende
+    cuandoSuena: Al pasar cerca de cada huevo, uno por uno
+    nuevo: 1
+    suena: 0
+  - clip: {fileID: 8300000, guid: 30a01eff33a854cc7a58283a8d5d6a7d, type: 3}
+    nombre: 
+    grupo: "Cap\xEDtulo 2 \xB7 El nido robado"
+    queEs: Aleteo de la polilla
+    cuandoSuena: Cada 1,5 o 2,5 segundos mientras te persigue
+    nuevo: 1
+    suena: 0
+  - clip: {fileID: 8300000, guid: 01631c72eed234ff58bd70c37a6faad7, type: 3}
+    nombre: 
+    grupo: "Cap\xEDtulo 2 \xB7 El nido robado"
+    queEs: Se apaga la luz
+    cuandoSuena: Cuando una polilla te toca
+    nuevo: 1
+    suena: 0
+  - clip: {fileID: 8300000, guid: f100a000000040008000000000000014, type: 3}
+    nombre: 
+    grupo: "Enemigos y peligros del cap\xEDtulo 1"
+    queEs: Enemigo golpeado
+    cuandoSuena: "Al dar a cualquier enemigo normal, tambi\xE9n en el cap\xEDtulo 2"
+    nuevo: 0
+    suena: 1
+  - clip: {fileID: 8300000, guid: 4543af19f54604141836ee88640320ec, type: 3}
+    nombre: 
+    grupo: "Enemigos y peligros del cap\xEDtulo 1"
+    queEs: "Muerte del murci\xE9lago"
+    cuandoSuena: "Al matar a un murci\xE9lago"
+    nuevo: 0
+    suena: 1
+  - clip: {fileID: 8300000, guid: f100a000000040008000000000000017, type: 3}
+    nombre: 
+    grupo: "Enemigos y peligros del cap\xEDtulo 1"
+    queEs: Estalactita
+    cuandoSuena: Al caer una estalactita en el Nivel 3
+    nuevo: 0
+    suena: 1
+  - clip: {fileID: 8300000, guid: 11d48a68e04826d4e858217840f1dd97, type: 3}
+    nombre: 
+    grupo: "Enemigos y peligros del cap\xEDtulo 1"
+    queEs: Latido de la Gran Madre
+    cuandoSuena: Una sola vez, al entrar en el Nivel 3
+    nuevo: 0
+    suena: 1
+  - clip: {fileID: 8300000, guid: f100a000000040008000000000000019, type: 3}
+    nombre: 
+    grupo: "Jefes del cap\xEDtulo 1"
+    queEs: El Golem te ve
+    cuandoSuena: "Una vez, dura 10 segundos y baja la m\xFAsica"
+    nuevo: 0
+    suena: 1
+  - clip: {fileID: 8300000, guid: 7a618385d493cfc4a96b62804ffa8874, type: 3}
+    nombre: 
+    grupo: "Jefes del cap\xEDtulo 1"
+    queEs: Pisadas del Golem
+    cuandoSuena: Mientras camina
+    nuevo: 0
+    suena: 1
+  - clip: {fileID: 8300000, guid: 90cb22964a717144c9e4ec52f8851091, type: 3}
+    nombre: 
+    grupo: "Jefes del cap\xEDtulo 1"
+    queEs: Golem golpeado
+    cuandoSuena: Al darle con la espada
+    nuevo: 0
+    suena: 1
+  - clip: {fileID: 8300000, guid: 65b3ca433e2c67e498749712adaa08aa, type: 3}
+    nombre: 
+    grupo: "Jefes del cap\xEDtulo 1"
+    queEs: Muerte del Golem
+    cuandoSuena: Al derrotarlo
+    nuevo: 0
+    suena: 1
+  - clip: {fileID: 8300000, guid: f100a000000040008000000000000015, type: 3}
+    nombre: 
+    grupo: "Jefes del cap\xEDtulo 1"
+    queEs: Planta golpeada
+    cuandoSuena: Al darle con la espada
+    nuevo: 0
+    suena: 1
+  - clip: {fileID: 8300000, guid: f100a000000040008000000000000016, type: 3}
+    nombre: 
+    grupo: "Jefes del cap\xEDtulo 1"
+    queEs: Muerte de la Planta
+    cuandoSuena: Al derrotarla
+    nuevo: 0
+    suena: 1
+  - clip: {fileID: 8300000, guid: f100a000000040008000000000000020, type: 3}
+    nombre: 
+    grupo: "Animaci\xF3n del gusano (final del cap\xEDtulo 1)"
+    queEs: Pisada en el agua 1
+    cuandoSuena: Pie izquierdo de Oru sobre el agua
+    nuevo: 1
+    suena: 1
+  - clip: {fileID: 8300000, guid: f100a000000040008000000000000021, type: 3}
+    nombre: 
+    grupo: "Animaci\xF3n del gusano (final del cap\xEDtulo 1)"
+    queEs: Pisada en el agua 2
+    cuandoSuena: Pie derecho de Oru sobre el agua
+    nuevo: 1
+    suena: 1
+  - clip: {fileID: 8300000, guid: f100a000000040008000000000000022, type: 3}
+    nombre: 
+    grupo: "Animaci\xF3n del gusano (final del cap\xEDtulo 1)"
+    queEs: La boca se abre
+    cuandoSuena: Cuando salen los dientes alrededor de Oru
+    nuevo: 1
+    suena: 1
+  - clip: {fileID: 8300000, guid: f100a000000040008000000000000023, type: 3}
+    nombre: 
+    grupo: "Animaci\xF3n del gusano (final del cap\xEDtulo 1)"
+    queEs: La boca se cierra
+    cuandoSuena: El mordisco final
+    nuevo: 1
+    suena: 1
+  - clip: {fileID: 8300000, guid: f500a000000040008000000000000040, type: 3}
+    nombre: 
+    grupo: Logros
+    queEs: Logro de bronce
+    cuandoSuena: Al conseguirlo
+    nuevo: 1
+    suena: 1
+  - clip: {fileID: 8300000, guid: f500a000000040008000000000000041, type: 3}
+    nombre: 
+    grupo: Logros
+    queEs: Logro de plata
+    cuandoSuena: Al conseguirlo
+    nuevo: 1
+    suena: 1
+  - clip: {fileID: 8300000, guid: f500a000000040008000000000000042, type: 3}
+    nombre: 
+    grupo: Logros
+    queEs: Logro de oro
+    cuandoSuena: Al conseguirlo
+    nuevo: 1
+    suena: 1
+  - clip: {fileID: 8300000, guid: f500a000000040008000000000000043, type: 3}
+    nombre: 
+    grupo: Logros
+    queEs: Logro de platino
+    cuandoSuena: Al conseguirlo
+    nuevo: 1
+    suena: 1

@@ -1,0 +1,61 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: CarneFosa
+  m_Shader: {fileID: 4800000, guid: 6af1d4cee176541f3bfa9948aa7f523f, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _CarneMap:
+        m_Texture: {fileID: 2800000, guid: 9080ce7a7a71e462e82a0afbf2e463f7, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _CarneNormal:
+        m_Texture: {fileID: 2800000, guid: f742402af28564205a97027db034bb24, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _HuesoMap:
+        m_Texture: {fileID: 2800000, guid: 8523de2345caa49bf9b77a2c0c401223, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _HuesoNormal:
+        m_Texture: {fileID: 2800000, guid: 8ddc08ae4598a40fbbe6d63c33947903, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _Aviso: 0
+    - _Escala: 5
+    - _EspacioLocal: 0
+    - _Humedad: 0.34
+    - _Musgo: 0.55
+    - _Relieve: 1
+    - _Respira: 0
+    m_Colors:
+    - _Borde: {r: 0.03, g: 0.08, b: 0.15, a: 1}
+    - _Claro: {r: 0.24, g: 0.32, b: 0.44, a: 1}
+    - _HuesoTinte: {r: 0.62, g: 0.7, b: 0.74, a: 1}
+    - _Interior: {r: 0.003, g: 0.007, b: 0.014, a: 1}
+    - _MusgoClaro: {r: 0.18, g: 0.42, b: 0.52, a: 1}
+    - _MusgoOscuro: {r: 0.04, g: 0.1, b: 0.15, a: 1}
+    - _Oscuro: {r: 0.045, g: 0.06, b: 0.1, a: 1}
+    - _Vena: {r: 0.2, g: 1.1, b: 1.7, a: 1}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1

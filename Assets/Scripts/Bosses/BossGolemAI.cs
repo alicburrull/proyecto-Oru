@@ -241,6 +241,7 @@ public class BossGolemAI : MonoBehaviour, IDaniable
         {
             combateIniciado = true;
             if (barraVidaHud != null) barraVidaHud.Mostrar();
+            RegistroPruebas.EmpiezaJefe("Boss Golem");
         }
 
         if (Time.time < siguienteAtaquePermitido)
@@ -402,6 +403,7 @@ public class BossGolemAI : MonoBehaviour, IDaniable
         {
             combateIniciado = true;
             if (barraVidaHud != null) barraVidaHud.Mostrar();
+            RegistroPruebas.EmpiezaJefe("Boss Golem");
         }
         if (barraVidaHud != null) barraVidaHud.ActualizarVida(vidaActual, vidaMaxima);
         Debug.Log("Vida del Boss Golem: " + vidaActual + "/" + vidaMaxima);
@@ -442,6 +444,8 @@ public class BossGolemAI : MonoBehaviour, IDaniable
         derrotado = true;
         StopAllCoroutines();
         Debug.Log("Boss Golem derrotado!");
+        Logros.JefeDerrotado("golem");
+        RegistroPruebas.JefeVencido();
 
         if (barraVidaHud != null)
         {
@@ -676,6 +680,12 @@ public class BossGolemAI : MonoBehaviour, IDaniable
 
         rb.linearVelocity = new Vector3(0f, rb.linearVelocity.y, 0f);
         CorregirSiSobresaleDeBorde();
+
+        if (enSuelo)
+        {
+            float pies = col != null ? col.bounds.min.y : transform.position.y;
+            Efectos.GolpeSuelo(new Vector3(transform.position.x + direccionActual * offsetAterrizajePunos * 0.6f, pies, transform.position.z), 1.8f);
+        }
 
         // Fase 3: ventana activa de impacto con los puños/antebrazos al golpear el suelo
         float tiempoImpacto = 0f;

@@ -1,0 +1,50 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Lamprea_Boca
+  m_Shader: {fileID: 4800000, guid: 6a06d0b6c6a364a0fa1d147048a2142d, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _CarneMap:
+        m_Texture: {fileID: 2800000, guid: 5bfe873f160184ff3a555d34d9510318, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _CarneNormal:
+        m_Texture: {fileID: 2800000, guid: faa4800f78f194c589139443121748f9, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _Brillo: 1
+    - _Cull: 2
+    - _Escala: 1
+    - _Golpe: 0
+    - _Humedad: 0.75
+    - _Oscurecer: 0
+    - _Relieve: 1
+    - _Textura: 1
+    m_Colors:
+    - _Borde: {r: 0.45, g: 0.1, b: 0.06, a: 1}
+    - _Claro: {r: 0.8860039, g: 0.47312057, b: 0.44920385, a: 1}
+    - _Oscuro: {r: 0.5271128, g: 0.15170369, b: 0.18974826, a: 1}
+    - _Vena: {r: 0.46, g: 0.096, b: 0.036000002, a: 0.4}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1

@@ -12,6 +12,8 @@ public class Estalactita : MonoBehaviour
     public float tiempoReaparicionMax = 6.5f;
     public float distanciaActivacion = 22f;
     public int danio = 1;
+    [Tooltip("Altura del suelo contra el que se rompe")]
+    public float suelo = 0f;
 
     private Vector3 posicionTecho;
     private Renderer rend;
@@ -62,11 +64,13 @@ public class Estalactita : MonoBehaviour
 
             // Caída lenta hacia el suelo
             cayendo = true;
-            while (cayendo && transform.position.y > 0.25f)
+            while (cayendo && transform.position.y > suelo + 0.25f)
             {
                 transform.position += Vector3.down * velocidadCaida * Time.deltaTime;
                 yield return null;
             }
+
+            if (cayendo) Efectos.Rotura(transform.position + Vector3.up * 0.3f, 1f);
 
             // Ocultarse brevemente al romperse contra el suelo y reaparecer en el techo
             cayendo = false;

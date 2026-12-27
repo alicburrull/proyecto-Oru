@@ -26,6 +26,14 @@ public class BarraVidaHUD : MonoBehaviour
         }
     }
 
+    void Update()
+    {
+        // La última marca late cuando solo queda una vida
+        if (jugadorActual == null || jugadorActual.VidaActual != 1 || marcas.Count == 0 || marcas[0] == null) return;
+        float pulso = 0.5f + 0.5f * Mathf.Sin(Time.time * 7f);
+        marcas[0].color = Color.Lerp(colorVidaActiva, new Color(1f, 0.72f, 0.62f, 1f), pulso * 0.75f);
+    }
+
     public void VincularJugador(ColisionJugador jugador)
     {
         if (jugadorActual != null)
@@ -76,13 +84,13 @@ public class BarraVidaHUD : MonoBehaviour
         tituloRt.sizeDelta = new Vector2(0f, 20f);
 
         Text txt = tituloObj.AddComponent<Text>();
-        txt.text = "VIDA";
         txt.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
         txt.fontSize = 14;
         txt.fontStyle = FontStyle.Bold;
         txt.alignment = TextAnchor.MiddleLeft;
         txt.color = new Color(0.92f, 0.92f, 0.95f, 0.9f);
         txt.raycastTarget = false;
+        Textos.Poner(txt, "VIDA");
         tituloRt.offsetMin = new Vector2(14f, tituloRt.offsetMin.y);
 
         // Contenedor horizontal de las marcas

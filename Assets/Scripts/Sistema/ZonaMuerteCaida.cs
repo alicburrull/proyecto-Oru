@@ -8,6 +8,8 @@ public class ZonaMuerteCaida : MonoBehaviour
         if (other.CompareTag("Player"))
         {
             Debug.Log("El jugador cayó en un agujero. Reiniciando nivel...");
+            Logros.Muerte();
+            RegistroPruebas.CaidaAlVacio();
             SceneManager.LoadScene(SceneManager.GetActiveScene().name);
         }
     }

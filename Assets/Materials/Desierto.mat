@@ -1,18 +1,5 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
---- !u!114 &-3752869064758103084
-MonoBehaviour:
-  m_ObjectHideFlags: 11
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d0353a89b1f911e48b9e16bdc9f2e058, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Unity.RenderPipelines.Universal.Editor::UnityEditor.Rendering.Universal.AssetVersion
-  version: 10
 --- !u!21 &2100000
 Material:
   serializedVersion: 8
@@ -21,8 +8,8 @@ Material:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: Desierto
-  m_Shader: {fileID: 4800000, guid: 933532a4fcc9baf4fa0491de14d08ed7, type: 3}
-  m_Parent: {fileID: 2100000, guid: 654eade3df26dfe458136c21865400e1, type: 2}
+  m_Shader: {fileID: 4800000, guid: a30302e70a65bc7c099519b5c431fa84, type: 3}
+  m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
   m_ValidKeywords: []
   m_InvalidKeywords: []
@@ -30,26 +17,43 @@ Material:
   m_EnableInstancingVariants: 0
   m_DoubleSidedGI: 0
   m_CustomRenderQueue: -1
-  stringTagMap:
-    RenderType: Opaque
-  disabledShaderPasses:
-  - MOTIONVECTORS
+  stringTagMap: {}
+  disabledShaderPasses: []
   m_LockedProperties: 
   m_SavedProperties:
     serializedVersion: 3
     m_TexEnvs:
-    - _BaseMap:
-        m_Texture: {fileID: 2800000, guid: f013bfc45af6ce64a9f258c5af7805ee, type: 3}
-        m_Scale: {x: 10, y: 1}
+    - _LadoMap:
+        m_Texture: {fileID: 2800000, guid: e9bc50b81425729dd0a0dc41c677277c, type: 3}
+        m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
-    - _MainTex:
-        m_Texture: {fileID: 2800000, guid: f013bfc45af6ce64a9f258c5af7805ee, type: 3}
-        m_Scale: {x: 10, y: 1}
+    - _LadoNormal:
+        m_Texture: {fileID: 2800000, guid: 36d09cfe36bff29c1ed0cd616e9b2e4a, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _TopeMap:
+        m_Texture: {fileID: 2800000, guid: 2684e4526b425787fe7f7092ebb13b41, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _TopeNormal:
+        m_Texture: {fileID: 2800000, guid: 7f24ca4f749376babf8dfaa8878490aa, type: 3}
+        m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     m_Ints: []
-    m_Floats: []
+    m_Floats:
+    - _Cuelga: 0.35
+    - _FondoFuerza: 0.35
+    - _FrenteFuerza: 0.55
+    - _Hondo: 1
+    - _LadoEscala: 4.5
+    - _Manchas: 0.35
+    - _Relieve: 1
+    - _Suavidad: 0.03
+    - _Tapa: 0
+    - _TopeEscala: 6
     m_Colors:
-    - _BaseColor: {r: 0.87704337, g: 0.8867924, b: 0.8407796, a: 1}
-    - _Color: {r: 0.87704337, g: 0.8867924, b: 0.8407796, a: 1}
+    - _FondoColor: {r: 0.16, g: 0.1, b: 0.06, a: 1}
+    - _LadoColor: {r: 0.95, g: 0.9, b: 0.84, a: 1}
+    - _TopeColor: {r: 1, g: 0.96, b: 0.9, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

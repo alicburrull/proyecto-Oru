@@ -44,6 +44,7 @@ public class ColisionJugador : MonoBehaviour
 
     void Awake()
     {
+        vidaMaxima += Huevos.VidaExtra;
         VidaActual = vidaMaxima;
         movimiento = GetComponent<MovimientoJugador>();
         salto = GetComponent<SaltoJugador>();
@@ -80,17 +81,25 @@ public class ColisionJugador : MonoBehaviour
             hud = hudObj.AddComponent<BarraVidaHUD>();
         }
         hud.VincularJugador(this);
+        AvisoDanio.Crear(this);
     }
 
     public void Curar(int cantidad = 1)
     {
         if (cantidad <= 0 || VidaActual <= 0) return;
 
+        if (VidaActual < vidaMaxima) Logros.Curado();
         VidaActual = Mathf.Min(vidaMaxima, VidaActual + cantidad);
         OnVidaCambiada?.Invoke(VidaActual, vidaMaxima);
         if (audioJugador == null) audioJugador = GetComponent<AudioJugador>();
         audioJugador?.ReproducirCuracion();
         Debug.Log("Jugador curado +" + cantidad + ". Vida actual: " + VidaActual + "/" + vidaMaxima);
+    }
+
+    /// <summary>Oru no recibe daño durante unos instantes (golpe en picado, rebotes).</summary>
+    public void Proteger(float segundos)
+    {
+        siguienteDanioPermitido = Mathf.Max(siguienteDanioPermitido, Time.time + segundos);
     }
 
     public void RecibirDanio(int cantidad)
@@ -107,6 +116,8 @@ public class ColisionJugador : MonoBehaviour
 
         siguienteDanioPermitido = Time.time + tiempoInvulnerabilidad;
         VidaActual = Mathf.Max(0, VidaActual - cantidad);
+        Logros.GolpeRecibido();
+        RegistroPruebas.Golpe(this, cantidad, origenAtaque);
         OnVidaCambiada?.Invoke(VidaActual, vidaMaxima);
 
         if (audioJugador == null) audioJugador = GetComponent<AudioJugador>();
@@ -134,6 +145,7 @@ public class ColisionJugador : MonoBehaviour
     {
         if (muerto) return;
         muerto = true;
+        Logros.Muerte();
 
         if (rutinaParpadeo != null)
         {
@@ -174,10 +186,35 @@ public class ColisionJugador : MonoBehaviour
         }
 
         PrepararAjusteSueloMuerte();
+        ElegirLadoDeCaida();
 
         if (reiniciarEscenaAlMorir)
         {
             StartCoroutine(ReiniciarTrasMuerte());
+        }
+    }
+
+    // Dentro del gusano el suelo se acaba cerca de la cámara: Oru se gira para caer a lo largo de él y no contra una pared
+    private bool giraAlMorir;
+    private Quaternion giroMuerte;
+
+    void ElegirLadoDeCaida()
+    {
+        giraAlMorir = NivelCapitulo.Actual != null && modeloVisual != null && colJugador != null;
+        if (!giraAlMorir) return;
+
+        bool derecha = movimiento == null || movimiento.DireccionActual > 0f;
+        Vector3 hacia = derecha ? Vector3.right : Vector3.left;
+        if (Physics.Raycast(colJugador.bounds.center, hacia, 2.6f, Physics.AllLayers, QueryTriggerInteraction.Ignore)) derecha = !derecha;
+        giroMuerte = Quaternion.Euler(0f, derecha ? 38f : -90f, 0f);
+    }
+
+    void FixedUpdate()
+    {
+        // Ya caído, nada lo arrastra: ni los dientes ni la lengua
+        if (muerto && rb != null && !rb.isKinematic)
+        {
+            rb.linearVelocity = new Vector3(0f, Mathf.Min(rb.linearVelocity.y, 1.5f), 0f);
         }
     }
 
@@ -215,6 +252,11 @@ public class ColisionJugador : MonoBehaviour
 
     void LateUpdate()
     {
+        if (muerto && giraAlMorir)
+        {
+            modeloVisual.localRotation = Quaternion.Slerp(modeloVisual.localRotation, giroMuerte, Time.deltaTime * 7f);
+        }
+
         if (!muerto || !mantenerSobreSueloAlMorir || modeloVisual == null) return;
         if (skinnedRenderersCuerpo == null || skinnedRenderersCuerpo.Length == 0) return;
 
@@ -325,7 +367,7 @@ public class ColisionJugador : MonoBehaviour
         if (movimiento != null && Time.time < siguienteDanioPermitido)
         {
             float dirX = transform.position.x >= collision.transform.position.x ? 1f : -1f;
-            movimiento.AplicarEmpuje(new Vector3(dirX * 2.8f, 1.0f, 0f), 0.10f);
+            movimiento.AplicarEmpuje(new Vector3(dirX * 2.8f, 1.0f, 0f), 0.10f, false);
         }
         else
         {

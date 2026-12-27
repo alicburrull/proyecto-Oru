@@ -87,6 +87,17 @@ public class CambioNivel : MonoBehaviour
             }
         }
 
+        // La última bandera no lleva a otro nivel: cierra la demo con la animación final
+        if (nombreEscena == "MenuPrincipal")
+        {
+            Logros.DemoTerminada();
+            FinalDemo.Reproducir();
+            return;
+        }
+
+        Logros.NivelSuperado(gameObject.scene.name);
+        RegistroPruebas.NivelAcabado();
+
         if (iris == null)
         {
             iris = FindFirstObjectByType<IrisTransicion>();

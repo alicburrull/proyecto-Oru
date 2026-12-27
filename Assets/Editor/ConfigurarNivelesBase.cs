@@ -111,11 +111,11 @@ public static class ConfigurarNivelesBase
         AtaqueJugador atq = root.GetComponent<AtaqueJugador>();
         if (atq != null)
         {
-            atq.danioRapido = 1;
+            atq.danioRapido = 2;
             atq.ventanaInicioRapido = 0.25f;
             atq.ventanaFinRapido = 0.85f;
             atq.radioHojaRapida = 0.8f;
-            atq.danioCarga = 3;
+            atq.danioCarga = 4;
             atq.cooldownCarga = 3.2f;
             atq.ventanaInicioCarga = 0.55f;
             atq.ventanaFinCarga = 0.90f;
@@ -775,6 +775,9 @@ public static class ConfigurarNivelesBase
             AssetDatabase.CreateAsset(mat, MAT_SABANA);
         }
 
+        // Con Oru/SueloMundo el material ya trae sus texturas y tintes: no se toca
+        if (!mat.HasProperty("_BaseColor")) return mat;
+
         Texture2D tex = AssetDatabase.LoadAssetAtPath<Texture2D>(TEX_ROCAS_CUEVA);
         if (tex != null)
         {
@@ -920,9 +923,13 @@ public static class ConfigurarNivelesBase
             mat = new Material(shader);
             AssetDatabase.CreateAsset(mat, ruta);
         }
-        mat.SetColor("_BaseColor", color);
-        mat.color = color;
-        EditorUtility.SetDirty(mat);
+        // Los materiales con Oru/SueloMundo llevan sus propias texturas y tintes: no se tocan
+        if (mat.HasProperty("_BaseColor"))
+        {
+            mat.SetColor("_BaseColor", color);
+            mat.color = color;
+            EditorUtility.SetDirty(mat);
+        }
         return mat;
     }
 
@@ -1493,11 +1500,11 @@ public static class ConfigurarNivelesBase
             AtaqueJugador atq = root.GetComponent<AtaqueJugador>();
             if (atq != null)
             {
-                atq.danioRapido = 1;
+                atq.danioRapido = 2;
                 atq.ventanaInicioRapido = 0.25f;
                 atq.ventanaFinRapido = 0.85f;
                 atq.radioHojaRapida = 0.8f;
-                atq.danioCarga = 3;
+                atq.danioCarga = 4;
                 atq.cooldownCarga = 3.2f;
                 atq.ventanaInicioCarga = 0.55f;
                 atq.ventanaFinCarga = 0.90f;

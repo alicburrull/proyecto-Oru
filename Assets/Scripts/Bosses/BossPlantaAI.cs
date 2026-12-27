@@ -214,6 +214,7 @@ public class BossPlantaAI : MonoBehaviour, IDaniable
         {
             combateIniciado = true;
             if (barraVidaHud != null) barraVidaHud.Mostrar();
+            RegistroPruebas.EmpiezaJefe("Planta Carnívora");
         }
 
         if (distancia > distanciaAtaque)
@@ -237,6 +238,7 @@ public class BossPlantaAI : MonoBehaviour, IDaniable
         {
             combateIniciado = true;
             if (barraVidaHud != null) barraVidaHud.Mostrar();
+            RegistroPruebas.EmpiezaJefe("Planta Carnívora");
         }
         if (barraVidaHud != null) barraVidaHud.ActualizarVida(vidaActual, vidaMaxima);
         Debug.Log("Vida de la Planta Carnívora: " + vidaActual + "/" + vidaMaxima);
@@ -277,6 +279,8 @@ public class BossPlantaAI : MonoBehaviour, IDaniable
         derrotado = true;
         StopAllCoroutines();
         Debug.Log("Planta Carnívora derrotada!");
+        Logros.JefeDerrotado("planta");
+        RegistroPruebas.JefeVencido();
 
         if (barraVidaHud != null)
         {

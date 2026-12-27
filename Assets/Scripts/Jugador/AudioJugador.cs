@@ -117,7 +117,7 @@ public class AudioJugador : MonoBehaviour
         {
             superficieActual = TipoSuperficie.Arena;
         }
-        else if (string.Equals(escena, "Nivel3", StringComparison.OrdinalIgnoreCase))
+        else if (NivelCapitulo.Actual != null || string.Equals(escena, "Nivel3", StringComparison.OrdinalIgnoreCase))
         {
             superficieActual = TipoSuperficie.Cueva;
         }
@@ -154,12 +154,13 @@ public class AudioJugador : MonoBehaviour
             {
                 fuentePasosLoop.clip = pasosHierbaLoop;
             }
+            Sonidos.Aplicar(fuentePasosLoop);
             if (!fuentePasosLoop.isPlaying)
             {
                 fuentePasosLoop.volume = 0f;
                 fuentePasosLoop.Play();
             }
-            fuentePasosLoop.volume = Mathf.MoveTowards(fuentePasosLoop.volume, volumenPasosHierba, Time.deltaTime * 4.5f);
+            fuentePasosLoop.volume = Mathf.MoveTowards(fuentePasosLoop.volume, volumenPasosHierba * GestorAjustes.Efectos, Time.deltaTime * 4.5f);
         }
         else if (fuentePasosLoop.isPlaying)
         {
@@ -194,13 +195,14 @@ public class AudioJugador : MonoBehaviour
         if (superficieActual == TipoSuperficie.Cueva)
         {
             fuentePasosOneShot.pitch = UnityEngine.Random.Range(0.78f, 0.88f);
-            fuentePasosOneShot.PlayOneShot(pasoTierraSeca, volumenPasosCueva * UnityEngine.Random.Range(0.88f, 1f));
+            AudioClip paso = NivelCapitulo.Actual != null && NivelCapitulo.Actual.paso != null ? NivelCapitulo.Actual.paso : pasoTierraSeca;
+            fuentePasosOneShot.Sonar(paso, volumenPasosCueva * UnityEngine.Random.Range(0.88f, 1f));
             proximoPaso = Time.time + Mathf.Max(0.15f, intervaloPasoCueva);
         }
         else
         {
             fuentePasosOneShot.pitch = UnityEngine.Random.Range(0.94f, 1.08f);
-            fuentePasosOneShot.PlayOneShot(pasoTierraSeca, volumenPasosArena * UnityEngine.Random.Range(0.88f, 1f));
+            fuentePasosOneShot.Sonar(pasoTierraSeca, volumenPasosArena * UnityEngine.Random.Range(0.88f, 1f));
             proximoPaso = Time.time + Mathf.Max(0.15f, intervaloPasoArena);
         }
     }
@@ -211,7 +213,7 @@ public class AudioJugador : MonoBehaviour
         if (clip == null || fuenteAtaqueRapido == null) return;
 
         fuenteAtaqueRapido.pitch = UnityEngine.Random.Range(0.95f, 1.06f);
-        fuenteAtaqueRapido.PlayOneShot(clip, volumenAtaqueRapido);
+        fuenteAtaqueRapido.Sonar(clip, volumenAtaqueRapido);
     }
 
     public void ReproducirAtaqueCargado()
@@ -219,7 +221,7 @@ public class AudioJugador : MonoBehaviour
         if (ataqueCargado == null || fuenteAtaqueCargado == null) return;
 
         fuenteAtaqueCargado.pitch = 1f;
-        fuenteAtaqueCargado.PlayOneShot(ataqueCargado, volumenAtaqueCargado);
+        fuenteAtaqueCargado.Sonar(ataqueCargado, volumenAtaqueCargado);
     }
 
     public void ReproducirSalto(bool esDobleSalto)
@@ -231,13 +233,13 @@ public class AudioJugador : MonoBehaviour
             AudioClip clip = oruDobleSalto != null ? oruDobleSalto : oruSalto;
             if (clip == null) return;
             fuenteSalto.pitch = UnityEngine.Random.Range(0.97f, 1.05f);
-            fuenteSalto.PlayOneShot(clip, volumenDobleSalto);
+            fuenteSalto.Sonar(clip, volumenDobleSalto);
         }
         else
         {
             if (oruSalto == null) return;
             fuenteSalto.pitch = UnityEngine.Random.Range(0.95f, 1.05f);
-            fuenteSalto.PlayOneShot(oruSalto, volumenSalto);
+            fuenteSalto.Sonar(oruSalto, volumenSalto);
         }
     }
 
@@ -246,7 +248,7 @@ public class AudioJugador : MonoBehaviour
         if (oruDanio == null || fuenteEstado == null) return;
 
         fuenteEstado.pitch = UnityEngine.Random.Range(0.94f, 1.06f);
-        fuenteEstado.PlayOneShot(oruDanio, volumenDanio);
+        fuenteEstado.Sonar(oruDanio, volumenDanio);
     }
 
     public void ReproducirCuracion()
@@ -254,7 +256,7 @@ public class AudioJugador : MonoBehaviour
         if (oruCuracion == null || fuenteEstado == null) return;
 
         fuenteEstado.pitch = 1f;
-        fuenteEstado.PlayOneShot(oruCuracion, volumenCuracion);
+        fuenteEstado.Sonar(oruCuracion, volumenCuracion);
     }
 
     AudioClip SeleccionarTajoRapido()

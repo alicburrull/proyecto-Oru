@@ -1,5 +1,4 @@
 using UnityEngine;
-using UnityEngine.InputSystem;
 
 [RequireComponent(typeof(Rigidbody))]
 public class MovimientoJugador : MonoBehaviour
@@ -16,12 +15,23 @@ public class MovimientoJugador : MonoBehaviour
 
     public float DireccionActual { get; private set; } = 1f;
     public bool EstaCorriendoEnSuelo { get; private set; } = false;
+    public bool QuiereMoverse => Mathf.Abs(inputHorizontal) > 0.01f;
+    public float DireccionPulsada => inputHorizontal;
+    /// <summary>Otra habilidad (colgarse, golpe en picado) lleva el movimiento.</summary>
+    public bool Bloqueado { get; set; }
+    /// <summary>Oru está saliendo despedido por un golpe.</summary>
+    public bool EmpujeActivo => empujeEsGolpe && Time.time < finBloqueoEmpuje;
 
     private Rigidbody rb;
     private SaltoJugador salto;
     private Animator anim;
     private float inputHorizontal = 0f;
     private float finBloqueoEmpuje = 0f;
+    private bool empujeEsGolpe = true;
+    private Collider colision;
+    private float siguientePolvo = 0f;
+    private float direccionPolvo = 0f;
+    private float viento = 0f;
 
     void Awake()
     {
@@ -32,6 +42,7 @@ public class MovimientoJugador : MonoBehaviour
         // Material sin fricción para que el jugador nunca se quede enganchado en suspensión
         // al rozar lateralmente los obstáculos de Nivel 1 o las hormigas al saltar/caer.
         Collider col = GetComponent<Collider>();
+        colision = col;
         if (col != null)
         {
             PhysicsMaterial sinFriccion = new PhysicsMaterial("JugadorSinFriccion")
@@ -71,32 +82,30 @@ public class MovimientoJugador : MonoBehaviour
         }
     }
 
-    public void AplicarEmpuje(Vector3 velocidadEmpuje, float duracionBloqueo = 0.28f)
+    /// <summary>Metros por segundo que empujan a Oru de lado durante este paso de física (viento, corrientes, cuestas). Se llama en cada FixedUpdate.</summary>
+    public void SumarViento(float metrosPorSegundo)
     {
+        viento += metrosPorSegundo;
+    }
+
+    public void Mirar(float direccion)
+    {
+        if (direccion != 0f) DireccionActual = Mathf.Sign(direccion);
+    }
+
+    public void AplicarEmpuje(Vector3 velocidadEmpuje, float duracionBloqueo = 0.28f, bool esGolpe = true)
+    {
+        empujeEsGolpe = esGolpe;
         finBloqueoEmpuje = Mathf.Max(finBloqueoEmpuje, Time.time + duracionBloqueo);
         rb.linearVelocity = new Vector3(velocidadEmpuje.x, velocidadEmpuje.y, 0f);
     }
 
     void Update()
     {
-        inputHorizontal = 0f;
+        if (MenuPausa.BloqueaEntradaJugador) return;
 
-        if (Keyboard.current != null)
-        {
-            bool izquierda = Keyboard.current.aKey.isPressed || Keyboard.current.leftArrowKey.isPressed;
-            bool derecha = Keyboard.current.dKey.isPressed || Keyboard.current.rightArrowKey.isPressed;
-
-            if (izquierda && !derecha)
-            {
-                inputHorizontal = -1f;
-                DireccionActual = -1f;
-            }
-            else if (derecha && !izquierda)
-            {
-                inputHorizontal = 1f;
-                DireccionActual = 1f;
-            }
-        }
+        inputHorizontal = Entrada.Horizontal;
+        if (inputHorizontal != 0f) DireccionActual = inputHorizontal;
 
         bool enSuelo = salto == null || salto.EstaEnSuelo;
         EstaCorriendoEnSuelo = Mathf.Abs(inputHorizontal) > 0.01f && enSuelo;
@@ -107,23 +116,44 @@ public class MovimientoJugador : MonoBehaviour
             anim.SetBool("EnAire", !enSuelo);
         }
 
+        LevantarPolvo();
         ActualizarRotacionVisual();
+    }
+
+    void LevantarPolvo()
+    {
+        if (!EstaCorriendoEnSuelo)
+        {
+            direccionPolvo = 0f;
+            return;
+        }
+
+        // Al arrancar o dar la vuelta sale enseguida; después, a cada zancada
+        if (Time.time < siguientePolvo && direccionPolvo == DireccionActual) return;
+
+        siguientePolvo = Time.time + 0.17f;
+        direccionPolvo = DireccionActual;
+        float pies = colision != null ? colision.bounds.min.y : transform.position.y;
+        Efectos.PolvoCarrera(new Vector3(transform.position.x, pies, transform.position.z), DireccionActual);
     }
 
     void OnDisable()
     {
         EstaCorriendoEnSuelo = false;
+        inputHorizontal = 0f;
     }
 
     void FixedUpdate()
     {
-        if (Time.time < finBloqueoEmpuje)
+        float empujon = viento;
+        viento = 0f;
+        if (Bloqueado || Time.time < finBloqueoEmpuje)
         {
             return;
         }
 
         Vector3 vel = rb.linearVelocity;
-        vel.x = inputHorizontal * velocidadMovimiento;
+        vel.x = inputHorizontal * velocidadMovimiento + (salto != null ? salto.VelocidadSuelo.x : 0f) + empujon;
         vel.z = 0f;
         rb.linearVelocity = vel;
     }

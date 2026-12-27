@@ -1,7 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.InputSystem;
+using UnityEngine.EventSystems;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 using UnityEngine.Video;
@@ -9,31 +9,14 @@ using UnityEngine.Video;
 /// <summary>
 /// Controlador principal del Menú de "Oru, el último huevo".
 /// Construye la estética temática, el fondo animado con partículas, los submenús
-/// (Iniciar juego, Historia, Ajustes e Instrucciones) y el sistema de sonidos de interfaz.
+/// (Iniciar juego, Historia, Logros, Ajustes e Instrucciones) y el sistema de sonidos de interfaz.
 /// </summary>
 public class MenuPrincipalController : MonoBehaviour
 {
     private const string TITULO_JUEGO = "Oru, el último huevo";
 
-    private const string TEXTO_HISTORIA =
-        "Hace mucho, los dinosaurios vivían bajo el cuidado de la Gran Madre, un ser colosal enterrado bajo el mundo. " +
-        "Su latido hacía crecer la hierba, correr los ríos y mantener unidas las montañas. Ya nadie la recuerda. " +
-        "Los dinosaurios que quedan creen que el mundo siempre estuvo ahí, y por eso no entienden por qué todo se apaga.\n\n" +
-        "Eres Oru, un dinosaurio pequeño y ágil, de cola larga y ojos grandes. Despiertas solo, sin recordar de dónde vienes, " +
-        "con un único objeto contigo: un fragmento de cáscara que late muy suavemente.";
-
-    private const string TEXTO_INSTRUCCIONES =
-        "<color=#FFBD4A><b>MOVIMIENTO</b></color>\n" +
-        "  • <b>A / D</b> o <b>Flechas Izquierda / Derecha</b>: Desplázate por el escenario.\n\n" +
-        "<color=#FFBD4A><b>SALTO Y DOBLE SALTO</b></color>\n" +
-        "  • <b>Espacio</b>: Salta obstáculos. Pulsa de nuevo en el aire para hacer un doble salto.\n\n" +
-        "<color=#FFBD4A><b>COMBATE CON ESPADA</b></color>\n" +
-        "  • <b>Retroceso (Backspace)</b>: Ataque rápido con la espada (en el suelo).\n" +
-        "  • <b>3x Enter (rápido)</b>: Ataque cargado 360° de gran daño en el suelo (con tiempo de recarga).\n\n" +
-        "<color=#FFBD4A><b>SUPERVIVENCIA Y MEJORAS</b></color>\n" +
-        "  • <b>Vida</b>: Tienes 5 marcas de salud. Derrota enemigos para obtener orbes rojos de curación.\n" +
-        "  • <b>Huevos de dinosaurio</b>: Rompe las cajas iluminadas para recoger huevos y aumentar tu daño.\n" +
-        "  • <b>Meta</b>: Llega hasta la bandera de cada nivel y derrota a los jefes que custodian el camino.";
+    // Los textos largos están en Idiomas/Resources/Textos.txt
+    private const string TEXTO_HISTORIA = "@historia";
 
     [Header("Navegación")]
     public string escenaPrimerNivel = "Nivel1";
@@ -60,14 +43,16 @@ public class MenuPrincipalController : MonoBehaviour
     private RenderTexture renderTexVideo;
 
     private GameObject panelMenuPrincipal;
+    private GameObject iconosEsquina;
     private GameObject panelModoJuego;
+    private GameObject panelCapitulos;
     private GameObject panelHistoria;
+    private GameObject panelLogros;
+    private Transform cuerpoLogros;
     private GameObject panelAjustes;
+    private PanelAjustes ajustes;
     private GameObject panelInstrucciones;
     private GameObject panelActivo;
-
-    private Text textoPorcentajeVolumen;
-    private Text textoPorcentajeBrillo;
 
     private Sprite spriteBotonMarco;
     private Sprite spritePanelMarco;
@@ -95,10 +80,10 @@ public class MenuPrincipalController : MonoBehaviour
     private readonly List<ParticulaLuciernaga> particulas = new List<ParticulaLuciernaga>();
 
     // Paleta inspirada en el arte de Oru (bosque sombrío + cáscara marfil + ámbar brillante)
-    private static readonly Color ColorMarfil = new Color(0.95f, 0.91f, 0.84f, 1f);
-    private static readonly Color ColorMarfilSuave = new Color(0.84f, 0.80f, 0.73f, 0.92f);
-    private static readonly Color ColorAmbar = new Color(0.98f, 0.72f, 0.25f, 1f);
-    private static readonly Color ColorPanelFondo = new Color(0.06f, 0.09f, 0.10f, 0.92f);
+    internal static readonly Color ColorMarfil = new Color(0.95f, 0.91f, 0.84f, 1f);
+    internal static readonly Color ColorMarfilSuave = new Color(0.84f, 0.80f, 0.73f, 0.92f);
+    internal static readonly Color ColorAmbar = new Color(0.98f, 0.72f, 0.25f, 1f);
+    internal static readonly Color ColorPanelFondo = new Color(0.06f, 0.09f, 0.10f, 0.92f);
 
     void Awake()
     {
@@ -146,11 +131,22 @@ public class MenuPrincipalController : MonoBehaviour
         // Permite volver al menú principal pulsando Escape desde cualquier submenú
         if (!cargandoNivel && panelActivo != null && panelActivo != panelMenuPrincipal)
         {
-            if (Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame)
+            if (Entrada.Volver && panelActivo == panelAjustes)
+            {
+                ajustes.Volver();
+            }
+            else if (Entrada.Volver)
             {
                 ReproducirSonidoVolver();
                 MostrarPanel(panelMenuPrincipal);
             }
+        }
+
+        // Con flechas, palanca o cruceta se elige el primer botón de la pantalla que se ve
+        if (EventSystem.current != null && !cargandoNivel && !PanelAjustes.Capturando && Entrada.NavegaPorMenu)
+        {
+            GameObject elegido = EventSystem.current.currentSelectedGameObject;
+            if (elegido == null || !elegido.activeInHierarchy) ElegirPrimero();
         }
     }
 
@@ -210,7 +206,9 @@ public class MenuPrincipalController : MonoBehaviour
         ConstruirVignetteDerecha(canvasPrincipal.transform);
         ConstruirColumnaPrincipal(canvasPrincipal.transform);
         ConstruirPanelModoJuego(canvasPrincipal.transform);
+        ConstruirPanelCapitulos(canvasPrincipal.transform);
         ConstruirPanelHistoria(canvasPrincipal.transform);
+        ConstruirPanelLogros(canvasPrincipal.transform);
         ConstruirPanelAjustes(canvasPrincipal.transform);
         ConstruirPanelInstrucciones(canvasPrincipal.transform);
 
@@ -334,12 +332,12 @@ public class MenuPrincipalController : MonoBehaviour
             panelMenuPrincipal.transform,
             new Vector2(0.5f, 1f),
             new Vector2(0.5f, 1f),
-            new Vector2(0f, -110f),
+            new Vector2(0f, -240f),
             new Vector2(620f, 150f)
         );
 
         Text txtTitulo = tituloObj.AddComponent<Text>();
-        txtTitulo.text = TITULO_JUEGO;
+        Textos.Poner(txtTitulo, TITULO_JUEGO);
         txtTitulo.font = fuenteUI;
         txtTitulo.fontSize = 54;
         txtTitulo.fontStyle = FontStyle.Bold;
@@ -358,7 +356,7 @@ public class MenuPrincipalController : MonoBehaviour
         sombraTitulo.effectDistance = new Vector2(0f, -6f);
 
         // Línea decorativa ámbar bajo el título
-        CrearLineaDecorativa(panelMenuPrincipal.transform, new Vector2(0f, -200f), 380f);
+        CrearLineaDecorativa(panelMenuPrincipal.transform, new Vector2(0f, -330f), 380f);
 
         // Contenedor de botones del menú principal
         GameObject contBotones = CrearRect(
@@ -366,8 +364,8 @@ public class MenuPrincipalController : MonoBehaviour
             panelMenuPrincipal.transform,
             new Vector2(0.5f, 0.5f),
             new Vector2(0.5f, 0.5f),
-            new Vector2(0f, -75f),
-            new Vector2(460f, 470f)
+            new Vector2(0f, -66f),
+            new Vector2(460f, 192f)
         );
 
         VerticalLayoutGroup vlg = contBotones.AddComponent<VerticalLayoutGroup>();
@@ -388,15 +386,75 @@ public class MenuPrincipalController : MonoBehaviour
             MostrarPanel(panelHistoria);
         }, ReproducirSonidoClick);
 
-        CrearBotonTematico("BotonAjustes", "AJUSTES", null, contBotones.transform, 440f, 74f, false, () =>
-        {
-            MostrarPanel(panelAjustes);
-        }, ReproducirSonidoClick);
+        ConstruirIconosEsquina(padre);
+    }
 
-        CrearBotonTematico("BotonInstrucciones", "INSTRUCCIONES", null, contBotones.transform, 440f, 74f, false, () =>
+    /// <summary>Lo que no es jugar va en iconos, en la esquina inferior derecha. Los dibujos están en Texturas/Resources/Menu.</summary>
+    void ConstruirIconosEsquina(Transform padre)
+    {
+        iconosEsquina = CrearRect("IconosEsquina", padre, new Vector2(1f, 0f), new Vector2(1f, 0f), new Vector2(-276f, 100f), new Vector2(456f, 96f));
+
+        CrearBotonIcono("BotonLogros", "LOGROS", "logros", 0, () =>
         {
-            MostrarPanel(panelInstrucciones);
-        }, ReproducirSonidoClick);
+            PanelLogros.Rellenar(cuerpoLogros, fuenteUI, spriteBotonMarco, spriteHandleSlider);
+            MostrarPanel(panelLogros);
+        });
+
+        CrearBotonIcono("BotonAjustes", "AJUSTES", "ajustes", 1, () => MostrarPanel(panelAjustes));
+        BotonMenuEfectos instrucciones = CrearBotonIcono("BotonInstrucciones", "INSTRUCCIONES", "instrucciones", 2, () => MostrarPanel(panelInstrucciones));
+        MarcaNueva.Poner(instrucciones.gameObject, new Vector2(-14f, -4f), fuenteUI);
+
+        // Verde, como la señal de salida de emergencia
+        BotonMenuEfectos salir = CrearBotonIcono("BotonSalir", "SALIR", "salir", 3, SalirJuego);
+        salir.colorFondoNormal = new Color(0.07f, 0.27f, 0.18f, 0.92f);
+        salir.colorFondoHover = new Color(0.09f, 0.40f, 0.26f, 0.98f);
+        salir.colorFondoPresionado = new Color(0.06f, 0.32f, 0.20f, 1f);
+    }
+
+    BotonMenuEfectos CrearBotonIcono(string nombre, string etiqueta, string dibujo, int puesto, UnityEngine.Events.UnityAction accionClick)
+    {
+        const float LADO = 96f, HUECO = 24f;
+        GameObject btnObj = CrearRect(
+            nombre,
+            iconosEsquina.transform,
+            new Vector2(0f, 0.5f),
+            new Vector2(0f, 0.5f),
+            new Vector2(LADO * 0.5f + puesto * (LADO + HUECO), 0f),
+            new Vector2(LADO, LADO)
+        );
+
+        Image fondo = btnObj.AddComponent<Image>();
+        fondo.sprite = Resources.Load<Sprite>("Menu/" + dibujo + "_fondo");
+
+        Button btn = btnObj.AddComponent<Button>();
+        btn.transition = Selectable.Transition.None;
+        btn.onClick.AddListener(accionClick);
+
+        Image borde = CrearRect("Borde", btnObj.transform, Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero).AddComponent<Image>();
+        borde.sprite = Resources.Load<Sprite>("Menu/" + dibujo + "_borde");
+        borde.raycastTarget = false;
+
+        Image icono = CrearRect("Dibujo", btnObj.transform, Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero).AddComponent<Image>();
+        icono.sprite = Resources.Load<Sprite>("Menu/" + dibujo + "_dibujo");
+        icono.raycastTarget = false;
+
+        // El nombre solo aparece al pasar el ratón o al llegar con el teclado
+        Text txt = CrearRect("Etiqueta", btnObj.transform, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0f, 24f), new Vector2(260f, 30f)).AddComponent<Text>();
+        Textos.Poner(txt, etiqueta);
+        txt.font = fuenteUI;
+        txt.fontSize = 20;
+        txt.fontStyle = FontStyle.Bold;
+        txt.alignment = TextAnchor.MiddleCenter;
+        txt.raycastTarget = false;
+        Shadow sombra = txt.gameObject.AddComponent<Shadow>();
+        sombra.effectColor = new Color(0f, 0f, 0f, 0.8f);
+        sombra.effectDistance = new Vector2(0f, -2f);
+
+        BotonMenuEfectos efectos = btnObj.AddComponent<BotonMenuEfectos>();
+        efectos.escalaHover = 1.09f;
+        efectos.colorTextoNormal = new Color(1f, 0.86f, 0.56f, 0f);
+        efectos.Configurar(fondo, borde, txt, ReproducirSonidoHover, ReproducirSonidoClick);
+        return efectos;
     }
 
     void ConstruirPanelModoJuego(Transform padre)
@@ -412,7 +470,9 @@ public class MenuPrincipalController : MonoBehaviour
 
         CrearBotonTematico("BotonJugarSolo", "JUGAR SOLO", "Aventura para un jugador", cuerpo, 460f, 92f, true, () =>
         {
-            IniciarJuegoSolo();
+            // La primera vez se empieza directamente; después se puede continuar o elegir capítulo
+            if (Progreso.HayPartida || CapitulosAbiertos > 1) MostrarPanel(panelCapitulos);
+            else IniciarJuegoSolo();
         }, ReproducirSonidoIniciar);
 
         CrearBotonTematico("BotonJugarEquipo", "JUGAR EN EQUIPO", "Modo cooperativo (próximamente)", cuerpo, 460f, 92f, false, () =>
@@ -422,6 +482,58 @@ public class MenuPrincipalController : MonoBehaviour
         }, ReproducirSonidoClick);
 
         CrearBotonVolver(panelModoJuego.transform);
+    }
+
+    /// <summary>Hasta qué capítulo se puede elegir. Con el registro de pruebas encendido, todos.</summary>
+    static int CapitulosAbiertos => RegistroPruebas.Encendido ? Progreso.Capitulos : Mathf.Clamp(Progreso.CapituloMaximo, 1, Progreso.Capitulos);
+
+    void ConstruirPanelCapitulos(Transform padre)
+    {
+        bool hayPartida = Progreso.HayPartida;
+        int capitulos = CapitulosAbiertos;
+        // Hasta tres capítulos van en columna; con más, en dos columnas para que quepan todos
+        int columnas = capitulos > 3 ? 2 : 1;
+        int filas = Mathf.CeilToInt(capitulos / (float)columnas);
+        float alto = 180f + filas * 116f + (hayPartida ? 116f : 0f);
+        panelCapitulos = CrearMarcoSubmenu("PanelCapitulos", "JUGAR", padre, columnas > 1 ? 1040f : 620f, alto + 70f, out Transform cuerpo);
+
+        VerticalLayoutGroup vlg = cuerpo.gameObject.AddComponent<VerticalLayoutGroup>();
+        vlg.spacing = 24f;
+        vlg.padding = new RectOffset(20, 20, 24, 10);
+        vlg.childAlignment = TextAnchor.UpperCenter;
+        vlg.childControlWidth = false;
+        vlg.childControlHeight = false;
+
+        if (hayPartida)
+        {
+            CrearBotonTematico("BotonContinuar", "CONTINUAR", Progreso.NombreGuardado, cuerpo, 460f, 92f, true, ContinuarPartida, ReproducirSonidoIniciar);
+        }
+
+        Transform destino = cuerpo;
+        if (columnas > 1)
+        {
+            GameObject rejilla = new GameObject("Capitulos", typeof(RectTransform), typeof(GridLayoutGroup));
+            rejilla.transform.SetParent(cuerpo, false);
+            rejilla.GetComponent<RectTransform>().sizeDelta = new Vector2(944f, filas * 116f - 24f);
+            GridLayoutGroup g = rejilla.GetComponent<GridLayoutGroup>();
+            g.cellSize = new Vector2(460f, 92f);
+            g.spacing = new Vector2(24f, 24f);
+            g.constraint = GridLayoutGroup.Constraint.FixedColumnCount;
+            g.constraintCount = columnas;
+            g.childAlignment = TextAnchor.UpperCenter;
+            destino = rejilla.transform;
+        }
+
+        for (int i = 1; i <= capitulos; i++)
+        {
+            int capitulo = i;
+            string nombre = Progreso.NombreDe(i);
+            string subtitulo = nombre.Substring(0, 1) + nombre.Substring(1).ToLower();
+            CrearBotonTematico("BotonCapitulo" + i, "CAPÍTULO {0}|" + i, subtitulo, destino, 460f, 92f, i == 1 && !hayPartida,
+                () => { if (capitulo == 1) IniciarJuegoSolo(); else IniciarCapitulo(capitulo, nombre, Progreso.EscenaDe(capitulo)); }, ReproducirSonidoIniciar);
+        }
+
+        CrearBotonVolver(panelCapitulos.transform);
     }
 
     void ConstruirPanelHistoria(Transform padre)
@@ -441,7 +553,7 @@ public class MenuPrincipalController : MonoBehaviour
         rt.offsetMax = new Vector2(-36f, -12f);
 
         Text txt = textoObj.AddComponent<Text>();
-        txt.text = TEXTO_HISTORIA;
+        Textos.Poner(txt, TEXTO_HISTORIA);
         txt.font = fuenteUI;
         txt.fontSize = 27;
         txt.fontStyle = FontStyle.Normal;
@@ -459,86 +571,37 @@ public class MenuPrincipalController : MonoBehaviour
         CrearBotonVolver(panelHistoria.transform);
     }
 
+    void ConstruirPanelLogros(Transform padre)
+    {
+        // Las tarjetas se crean cada vez que se abre, para que siempre salgan los logros al día
+        panelLogros = CrearMarcoSubmenu("PanelLogros", "LOGROS", padre, 1560f, 950f, out cuerpoLogros);
+        CrearBotonVolver(panelLogros.transform);
+    }
+
     void ConstruirPanelAjustes(Transform padre)
     {
-        panelAjustes = CrearMarcoSubmenu("PanelAjustes", "AJUSTES", padre, 740f, 470f, out Transform cuerpo);
-
-        VerticalLayoutGroup vlg = cuerpo.gameObject.AddComponent<VerticalLayoutGroup>();
-        vlg.spacing = 36f;
-        vlg.padding = new RectOffset(44, 44, 34, 20);
-        vlg.childAlignment = TextAnchor.UpperCenter;
-        vlg.childControlWidth = true;
-        vlg.childControlHeight = false;
-
-        GestorAjustes ajustes = GestorAjustes.AsegurarInstancia();
-
-        CrearFilaSlider(
-            "FilaVolumen",
-            "VOLUMEN",
-            ajustes.Volumen,
-            cuerpo,
-            out textoPorcentajeVolumen,
-            val =>
-            {
-                GestorAjustes.AsegurarInstancia().EstablecerVolumen(val);
-                if (textoPorcentajeVolumen != null)
-                {
-                    textoPorcentajeVolumen.text = Mathf.RoundToInt(val * 100f) + "%";
-                }
-            }
-        );
-
-        CrearFilaSlider(
-            "FilaBrillo",
-            "BRILLO",
-            ajustes.Brillo,
-            cuerpo,
-            out textoPorcentajeBrillo,
-            val =>
-            {
-                GestorAjustes.AsegurarInstancia().EstablecerBrillo(val);
-                if (textoPorcentajeBrillo != null)
-                {
-                    textoPorcentajeBrillo.text = Mathf.RoundToInt(val * 100f) + "%";
-                }
-            }
-        );
-
-        CrearBotonVolver(panelAjustes.transform);
+        panelAjustes = CrearRect("PanelAjustes", padre, Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero);
+        panelAjustes.AddComponent<Image>().color = new Color(0.02f, 0.04f, 0.04f, 0.68f);
+        ajustes = PanelAjustes.Crear(panelAjustes.transform, new PanelAjustes.Estilo
+        {
+            fuente = fuenteUI,
+            boton = spriteBotonMarco,
+            panel = spritePanelMarco,
+            barra = spriteBarraSlider,
+            tirador = spriteHandleSlider,
+            sonidoPasar = ReproducirSonidoHover,
+            sonidoPulsar = ReproducirSonidoClick,
+            sonidoVolver = ReproducirSonidoVolver
+        }, () => MostrarPanel(panelMenuPrincipal));
+        panelAjustes.SetActive(false);
     }
 
     void ConstruirPanelInstrucciones(Transform padre)
     {
-        panelInstrucciones = CrearMarcoSubmenu("PanelInstrucciones", "INSTRUCCIONES", padre, 940f, 710f, out Transform cuerpo);
+        panelInstrucciones = CrearMarcoSubmenu("PanelInstrucciones", "INSTRUCCIONES", padre, 1240f, 940f, out Transform cuerpo);
 
-        GameObject textoObj = CrearRect(
-            "TextoInstrucciones",
-            cuerpo,
-            Vector2.zero,
-            Vector2.one,
-            Vector2.zero,
-            Vector2.zero
-        );
-        RectTransform rt = textoObj.GetComponent<RectTransform>();
-        rt.offsetMin = new Vector2(36f, 16f);
-        rt.offsetMax = new Vector2(-36f, -8f);
-
-        Text txt = textoObj.AddComponent<Text>();
-        txt.text = TEXTO_INSTRUCCIONES;
-        txt.font = fuenteUI;
-        txt.fontSize = 23;
-        txt.fontStyle = FontStyle.Normal;
-        txt.supportRichText = true;
-        txt.alignment = TextAnchor.MiddleLeft;
-        txt.lineSpacing = 1.24f;
-        txt.horizontalOverflow = HorizontalWrapMode.Wrap;
-        txt.verticalOverflow = VerticalWrapMode.Overflow;
-        txt.color = ColorMarfil;
-        txt.raycastTarget = false;
-
-        Shadow s = textoObj.AddComponent<Shadow>();
-        s.effectColor = new Color(0f, 0f, 0f, 0.55f);
-        s.effectDistance = new Vector2(1f, -2f);
+        // Solo cuenta lo que Oru ya ha aprendido
+        TextoInstrucciones.Crear(cuerpo, fuenteUI);
 
         CrearBotonVolver(panelInstrucciones.transform);
     }
@@ -580,7 +643,7 @@ public class MenuPrincipalController : MonoBehaviour
         );
 
         Text txtTitulo = tituloObj.AddComponent<Text>();
-        txtTitulo.text = titulo;
+        Textos.Poner(txtTitulo, titulo);
         txtTitulo.font = fuenteUI;
         txtTitulo.fontSize = 38;
         txtTitulo.fontStyle = FontStyle.Bold;
@@ -680,7 +743,7 @@ public class MenuPrincipalController : MonoBehaviour
             Vector2.zero
         );
         Text txt = txtObj.AddComponent<Text>();
-        txt.text = etiqueta;
+        Textos.Poner(txt, etiqueta);
         txt.font = fuenteUI;
         txt.fontSize = esPrincipal ? 28 : 24;
         txt.fontStyle = FontStyle.Bold;
@@ -704,7 +767,7 @@ public class MenuPrincipalController : MonoBehaviour
                 new Vector2(0f, 26f)
             );
             Text txtSub = subObj.AddComponent<Text>();
-            txtSub.text = subtitulo;
+            Textos.Poner(txtSub, subtitulo);
             txtSub.font = fuenteUI;
             txtSub.fontSize = 15;
             txtSub.fontStyle = FontStyle.Italic;
@@ -717,109 +780,6 @@ public class MenuPrincipalController : MonoBehaviour
         efectos.Configurar(fondo, imgAcento, txt, ReproducirSonidoHover, sonidoClickCallback, esPrincipal);
 
         return btnObj;
-    }
-
-    void CrearFilaSlider(
-        string nombre,
-        string etiqueta,
-        float valorInicial,
-        Transform padre,
-        out Text textoPorcentaje,
-        UnityEngine.Events.UnityAction<float> alCambiar)
-    {
-        GameObject fila = new GameObject(nombre);
-        fila.transform.SetParent(padre, false);
-        RectTransform filaRt = fila.AddComponent<RectTransform>();
-        filaRt.sizeDelta = new Vector2(0f, 84f);
-
-        LayoutElement le = fila.AddComponent<LayoutElement>();
-        le.preferredHeight = 84f;
-
-        // Etiqueta izquierda
-        GameObject lblObj = CrearRect("Etiqueta", fila.transform, new Vector2(0f, 1f), new Vector2(0.7f, 1f), new Vector2(0f, -16f), new Vector2(0f, 32f));
-        RectTransform lblRt = lblObj.GetComponent<RectTransform>();
-        lblRt.pivot = new Vector2(0f, 0.5f);
-        lblRt.offsetMin = new Vector2(0f, lblRt.offsetMin.y);
-        lblRt.offsetMax = new Vector2(0f, lblRt.offsetMax.y);
-
-        Text lbl = lblObj.AddComponent<Text>();
-        lbl.text = etiqueta;
-        lbl.font = fuenteUI;
-        lbl.fontSize = 24;
-        lbl.fontStyle = FontStyle.Bold;
-        lbl.alignment = TextAnchor.MiddleLeft;
-        lbl.color = ColorMarfil;
-        lbl.raycastTarget = false;
-
-        // Porcentaje derecha
-        GameObject pctObj = CrearRect("Porcentaje", fila.transform, new Vector2(0.7f, 1f), new Vector2(1f, 1f), new Vector2(0f, -16f), new Vector2(0f, 32f));
-        RectTransform pctRt = pctObj.GetComponent<RectTransform>();
-        pctRt.pivot = new Vector2(1f, 0.5f);
-        pctRt.offsetMin = new Vector2(0f, pctRt.offsetMin.y);
-        pctRt.offsetMax = new Vector2(0f, pctRt.offsetMax.y);
-
-        textoPorcentaje = pctObj.AddComponent<Text>();
-        textoPorcentaje.text = Mathf.RoundToInt(valorInicial * 100f) + "%";
-        textoPorcentaje.font = fuenteUI;
-        textoPorcentaje.fontSize = 24;
-        textoPorcentaje.fontStyle = FontStyle.Bold;
-        textoPorcentaje.alignment = TextAnchor.MiddleRight;
-        textoPorcentaje.color = ColorAmbar;
-        textoPorcentaje.raycastTarget = false;
-
-        // Slider
-        GameObject sliderObj = CrearRect("Slider_" + nombre, fila.transform, new Vector2(0f, 0f), new Vector2(1f, 0f), new Vector2(0f, 20f), new Vector2(0f, 32f));
-        RectTransform sliderRt = sliderObj.GetComponent<RectTransform>();
-        sliderRt.offsetMin = new Vector2(0f, 4f);
-        sliderRt.offsetMax = new Vector2(0f, 36f);
-
-        Slider slider = sliderObj.AddComponent<Slider>();
-        slider.minValue = 0f;
-        slider.maxValue = 1f;
-        slider.wholeNumbers = false;
-
-        // Fondo de la barra
-        GameObject bgObj = CrearRect("Background", sliderObj.transform, new Vector2(0f, 0.5f), new Vector2(1f, 0.5f), Vector2.zero, new Vector2(0f, 12f));
-        RectTransform bgRt = bgObj.GetComponent<RectTransform>();
-        bgRt.offsetMin = new Vector2(0f, -6f);
-        bgRt.offsetMax = new Vector2(0f, 6f);
-        Image bgImg = bgObj.AddComponent<Image>();
-        bgImg.sprite = spriteBarraSlider;
-        bgImg.type = Image.Type.Sliced;
-        bgImg.color = new Color(0.16f, 0.21f, 0.22f, 1f);
-
-        // Fill Area
-        GameObject fillArea = CrearRect("Fill Area", sliderObj.transform, new Vector2(0f, 0.5f), new Vector2(1f, 0.5f), Vector2.zero, new Vector2(0f, 12f));
-        RectTransform faRt = fillArea.GetComponent<RectTransform>();
-        faRt.offsetMin = new Vector2(0f, -6f);
-        faRt.offsetMax = new Vector2(0f, 6f);
-
-        GameObject fillObj = CrearRect("Fill", fillArea.transform, Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero);
-        Image fillImg = fillObj.AddComponent<Image>();
-        fillImg.sprite = spriteBarraSlider;
-        fillImg.type = Image.Type.Sliced;
-        fillImg.color = ColorAmbar;
-
-        // Handle Area
-        GameObject handleArea = CrearRect("Handle Slide Area", sliderObj.transform, Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero);
-        RectTransform haRt = handleArea.GetComponent<RectTransform>();
-        haRt.offsetMin = new Vector2(12f, 0f);
-        haRt.offsetMax = new Vector2(-12f, 0f);
-
-        GameObject handleObj = CrearRect("Handle", handleArea.transform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(28f, 28f));
-        Image handleImg = handleObj.AddComponent<Image>();
-        handleImg.sprite = spriteHandleSlider;
-        handleImg.color = ColorMarfil;
-
-        slider.fillRect = fillObj.GetComponent<RectTransform>();
-        slider.handleRect = handleObj.GetComponent<RectTransform>();
-        slider.targetGraphic = handleImg;
-        slider.SetValueWithoutNotify(valorInicial);
-
-        if (alCambiar != null)
-        {
-            slider.onValueChanged.AddListener(alCambiar);
-        }
     }
 
     void CrearLineaDecorativa(Transform padre, Vector2 posicion, float ancho)
@@ -837,7 +797,7 @@ public class MenuPrincipalController : MonoBehaviour
         img.raycastTarget = false;
     }
 
-    static GameObject CrearRect(string nombre, Transform padre, Vector2 anchorMin, Vector2 anchorMax, Vector2 anchoredPos, Vector2 sizeDelta)
+    internal static GameObject CrearRect(string nombre, Transform padre, Vector2 anchorMin, Vector2 anchorMax, Vector2 anchoredPos, Vector2 sizeDelta)
     {
         GameObject go = new GameObject(nombre);
         go.transform.SetParent(padre, false);
@@ -855,12 +815,35 @@ public class MenuPrincipalController : MonoBehaviour
 
     void MostrarPanel(GameObject objetivo)
     {
+        bool sinRaton = Entrada.AceptaSinRaton || Entrada.Volver || Entrada.ConMando;
+        if (EventSystem.current != null) EventSystem.current.SetSelectedGameObject(null);
         panelActivo = objetivo;
         if (panelMenuPrincipal != null) panelMenuPrincipal.SetActive(objetivo == panelMenuPrincipal);
+        if (iconosEsquina != null) iconosEsquina.SetActive(objetivo == panelMenuPrincipal);
         if (panelModoJuego != null) panelModoJuego.SetActive(objetivo == panelModoJuego);
+        if (panelCapitulos != null) panelCapitulos.SetActive(objetivo == panelCapitulos);
         if (panelHistoria != null) panelHistoria.SetActive(objetivo == panelHistoria);
+        if (panelLogros != null) panelLogros.SetActive(objetivo == panelLogros);
         if (panelAjustes != null) panelAjustes.SetActive(objetivo == panelAjustes);
         if (panelInstrucciones != null) panelInstrucciones.SetActive(objetivo == panelInstrucciones);
+        if (sinRaton) ElegirPrimero();
+    }
+
+    void ElegirPrimero()
+    {
+        if (EventSystem.current == null || panelActivo == null) return;
+        GameObject primero = null;
+        if (panelActivo == panelAjustes) primero = ajustes.PrimerControl;
+        else
+        {
+            foreach (Button b in panelActivo.GetComponentsInChildren<Button>())
+            {
+                if (b.navigation.mode == Navigation.Mode.None) continue;
+                primero = b.gameObject;
+                break;
+            }
+        }
+        EventSystem.current.SetSelectedGameObject(primero);
     }
 
     public void AbrirPanelIniciarJuego()
@@ -883,28 +866,46 @@ public class MenuPrincipalController : MonoBehaviour
             GestorHuevosMejora.Instancia.ReiniciarProgreso();
         }
 
-        IrisTransicion iris = FindFirstObjectByType<IrisTransicion>();
-        if (iris != null)
-        {
-            iris.CambiarEscena(escenaPrimerNivel);
-        }
-        else
-        {
-            StartCoroutine(CargarNivelConRetardoSonido());
-        }
+        TarjetaCapitulo.Mostrar(1, "RECORDAR", escenaPrimerNivel);
     }
 
-    IEnumerator CargarNivelConRetardoSonido()
+    void IniciarCapitulo(int capitulo, string nombre, string escena)
     {
-        // Pequeña pausa para que se escuche el sonido de inicio antes de cambiar de escena
-        yield return new WaitForSecondsRealtime(0.22f);
-        SceneManager.LoadScene(escenaPrimerNivel);
+        if (cargandoNivel) return;
+        cargandoNivel = true;
+        Logros.PartidaIncompleta();
+        Progreso.RestaurarHuevos(capitulo);
+        TarjetaCapitulo.Mostrar(capitulo, nombre, escena);
+    }
+
+    void ContinuarPartida()
+    {
+        if (cargandoNivel) return;
+        cargandoNivel = true;
+        Progreso.RestaurarHuevos();
+
+        IrisTransicion iris = FindAnyObjectByType<IrisTransicion>();
+        if (iris != null) iris.CambiarEscena(Progreso.EscenaGuardada);
+        else SceneManager.LoadScene(Progreso.EscenaGuardada);
     }
 
     public void SalirJuego()
     {
+        if (cargandoNivel) return;
+        cargandoNivel = true;
+        StartCoroutine(SalirConRetardoSonido());
+    }
+
+    IEnumerator SalirConRetardoSonido()
+    {
+        // La misma pausa que al iniciar, para que se escuche el clic antes de cerrar
+        yield return new WaitForSecondsRealtime(0.22f);
         Debug.Log("Saliendo del juego...");
+#if UNITY_EDITOR
+        UnityEditor.EditorApplication.isPlaying = false; // En el editor no hay ventana que cerrar: detiene el Play
+#else
         Application.Quit();
+#endif
     }
 
     // =========================================================================
@@ -915,7 +916,7 @@ public class MenuPrincipalController : MonoBehaviour
     {
         if (fuenteAudio == null || sonidoHover == null) return;
         fuenteAudio.pitch = Random.Range(0.97f, 1.03f);
-        fuenteAudio.PlayOneShot(sonidoHover, volumenHover);
+        fuenteAudio.Sonar(sonidoHover, volumenHover);
     }
 
     void ReproducirSonidoClick()
@@ -924,7 +925,7 @@ public class MenuPrincipalController : MonoBehaviour
         AudioClip clip = sonidoClick != null ? sonidoClick : clipClickNeutro;
         if (clip == null) return;
         fuenteAudio.pitch = 1f;
-        fuenteAudio.PlayOneShot(clip, volumenClick);
+        fuenteAudio.Sonar(clip, volumenClick);
     }
 
     void ReproducirSonidoVolver()
@@ -933,7 +934,7 @@ public class MenuPrincipalController : MonoBehaviour
         AudioClip clip = sonidoVolver != null ? sonidoVolver : clipVolverNeutro;
         if (clip == null) return;
         fuenteAudio.pitch = 1f;
-        fuenteAudio.PlayOneShot(clip, volumenClick * 0.9f);
+        fuenteAudio.Sonar(clip, volumenClick * 0.9f);
     }
 
     void ReproducirSonidoIniciar()
@@ -942,7 +943,7 @@ public class MenuPrincipalController : MonoBehaviour
         AudioClip clip = sonidoIniciar != null ? sonidoIniciar : clipClickNeutro;
         if (clip == null) return;
         fuenteAudio.pitch = 1.06f;
-        fuenteAudio.PlayOneShot(clip, volumenClick);
+        fuenteAudio.Sonar(clip, volumenClick);
     }
 
     void GenerarClipsClickNeutros()
@@ -951,7 +952,7 @@ public class MenuPrincipalController : MonoBehaviour
         clipVolverNeutro = CrearClipClickSuave("VolverNeutroUI", 0.055f, 250f, 130f, 0.48f);
     }
 
-    AudioClip CrearClipClickSuave(string nombre, float duracion, float freqInicio, float freqFin, float amplitud)
+    internal static AudioClip CrearClipClickSuave(string nombre, float duracion, float freqInicio, float freqFin, float amplitud)
     {
         const int sampleRate = 44100;
         int totalSamples = Mathf.Max(1, Mathf.RoundToInt(sampleRate * duracion));
@@ -1039,7 +1040,7 @@ public class MenuPrincipalController : MonoBehaviour
         spriteDegradadoDerecho = CrearSpriteDegradadoDerecho();
     }
 
-    Sprite CrearSpriteMarcoRedondeado(int size, int radio, int grosorBorde, Color colorRelleno, Color colorBorde)
+    internal static Sprite CrearSpriteMarcoRedondeado(int size, int radio, int grosorBorde, Color colorRelleno, Color colorBorde)
     {
         Texture2D tex = new Texture2D(size, size, TextureFormat.RGBA32, false);
         tex.filterMode = FilterMode.Bilinear;
@@ -1079,7 +1080,7 @@ public class MenuPrincipalController : MonoBehaviour
         return Sprite.Create(tex, new Rect(0, 0, size, size), new Vector2(0.5f, 0.5f), 100f, 0, SpriteMeshType.FullRect, border);
     }
 
-    Sprite CrearSpriteCirculoSuave(int size, float radioInterior, float radioExterior)
+    internal static Sprite CrearSpriteCirculoSuave(int size, float radioInterior, float radioExterior)
     {
         Texture2D tex = new Texture2D(size, size, TextureFormat.RGBA32, false);
         tex.filterMode = FilterMode.Bilinear;
@@ -1091,7 +1092,7 @@ public class MenuPrincipalController : MonoBehaviour
                 float u = (x / (float)(size - 1)) * 2f - 1f;
                 float v = (y / (float)(size - 1)) * 2f - 1f;
                 float d = Mathf.Sqrt(u * u + v * v);
-                float a = 1f - Mathf.SmoothStep(radioInterior, radioExterior, d);
+                float a = 1f - Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(radioInterior, radioExterior, d));
                 tex.SetPixel(x, y, new Color(1f, 1f, 1f, a));
             }
         }

@@ -207,9 +207,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 63a75be0d55ac174ab9cbaf3d86c9b0a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AtaqueJugador
-  danioRapido: 1
+  danioRapido: 2
   momentoDanioRapido: 0.8
-  danioCarga: 3
+  danioCarga: 4
   pulsacionesNecesarias: 3
   ventanaEntrePulsaciones: 0.5
   cooldownCarga: 3.2

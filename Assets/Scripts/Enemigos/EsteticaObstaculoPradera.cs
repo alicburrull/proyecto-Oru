@@ -1,8 +1,9 @@
 using UnityEngine;
 
 /// <summary>
-/// Ajusta automáticamente el tiling de textura de los bloques y obstáculos estilo Mario Bros
-/// en el Nivel 1 para que conserven la estética natural de la Pradera sin estiramientos.
+/// Da a los bloques y obstáculos estilo Mario Bros del Nivel 1 el aspecto de piedra con césped colgando.
+/// El shader Oru/SueloMundo coloca la textura según la posición en el mundo, así que no se estira
+/// sea cual sea el tamaño del bloque. Con cualquier otro shader ajusta el tiling como antes.
 /// </summary>
 public class EsteticaObstaculoPradera : MonoBehaviour
 {
@@ -14,6 +15,19 @@ public class EsteticaObstaculoPradera : MonoBehaviour
     {
         Renderer r = GetComponent<Renderer>();
         if (r == null) return;
+
+        Transform cesped = transform.Find("CapaCesped");
+        Material piedra = cesped != null ? Resources.Load<Material>("PlataformaPiedra") : null;
+        if (piedra != null)
+        {
+            r.material = piedra;
+            // La hierba empieza a colgar justo donde termina la tapa de césped
+            float bordeTapa = cesped.localPosition.y - cesped.localScale.y * 0.5f;
+            r.material.SetFloat("_Tapa", Mathf.Clamp(0.5f - bordeTapa, 0f, 0.5f));
+            return;
+        }
+
+        if (r.sharedMaterial != null && r.sharedMaterial.shader.name == "Oru/SueloMundo") return;
 
         Material mat = r.material;
         if (mat == null) return;

@@ -6,13 +6,15 @@ using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 /// <summary>
-/// Gestiona los huevos de dinosaurio recogidos, el aumento de +1 de daño por huevo
+/// Gestiona los huevos de dinosaurio recogidos, el +1 de daño por reunir los tres del capítulo 1
 /// (persistente entre escenas) y el HUD de contornos/huevos en la esquina superior derecha
 /// (extremo opuesto a BarraVidaHUD).
 /// </summary>
 public class GestorHuevosMejora : MonoBehaviour
 {
     public const int MAX_HUEVOS_DEFECTO = 3;
+    /// <summary>Daño de más con el nido completo. Uno suelto no da nada, igual que en los demás capítulos.</summary>
+    public const int DANIO_NIDO = 1;
 
     public static GestorHuevosMejora Instancia { get; private set; }
 
@@ -27,7 +29,7 @@ public class GestorHuevosMejora : MonoBehaviour
     public Color colorHuevoActivo = Color.white;
 
     public int HuevosRecogidos { get; private set; }
-    public int BonusDanio => HuevosRecogidos;
+    public int BonusDanio => HuevosRecogidos >= maxHuevos ? DANIO_NIDO : 0;
 
     public event Action<int, int> OnHuevosCambiados;
 
@@ -38,8 +40,8 @@ public class GestorHuevosMejora : MonoBehaviour
     private Sprite spriteRelleno;
 
     private AtaqueJugador ataqueVinculado;
-    private int danioBaseRapido = 1;
-    private int danioBaseCarga = 3;
+    private int danioBaseRapido = 2;
+    private int danioBaseCarga = 4;
     private readonly HashSet<string> idsRecogidos = new HashSet<string>();
 
     public static GestorHuevosMejora AsegurarInstancia()
@@ -77,6 +79,19 @@ public class GestorHuevosMejora : MonoBehaviour
         ConstruirInterfazHUD();
 
         SceneManager.sceneLoaded += AlCargarEscena;
+        Huevos.AlCambiar += AlRescatar;
+        Textos.AlCambiarIdioma += ActualizarHUD;
+    }
+
+    /// <summary>Desde el capítulo 2 el marcador cuenta los huevos escondidos de ese capítulo.</summary>
+    static int CapituloDelMarcador => NivelCapitulo.Actual != null ? NivelCapitulo.Actual.capitulo : 1;
+
+    void AlRescatar()
+    {
+        ActualizarHUD();
+        int c = CapituloDelMarcador;
+        if (c < 2) return;
+        for (int i = 0; i < iconosHuevos.Count; i++) if (Huevos.Tiene(c, i) && iconosHuevos[i] != null) StartCoroutine(AnimarPopIcono(iconosHuevos[i].rectTransform));
     }
 
     void Start()
@@ -91,6 +106,8 @@ public class GestorHuevosMejora : MonoBehaviour
         if (Instancia == this)
         {
             SceneManager.sceneLoaded -= AlCargarEscena;
+            Huevos.AlCambiar -= AlRescatar;
+            Textos.AlCambiarIdioma -= ActualizarHUD;
             Instancia = null;
         }
     }
@@ -135,11 +152,35 @@ public class GestorHuevosMejora : MonoBehaviour
         canvasHud.enabled = !esMenu;
     }
 
+    /// <summary>Oculta el contador hasta que se cargue otra escena (final de la demo).</summary>
+    public void OcultarHUD()
+    {
+        if (canvasHud != null) canvasHud.enabled = false;
+    }
+
     public void ReiniciarProgreso()
     {
         HuevosRecogidos = 0;
         idsRecogidos.Clear();
         VincularYAplicarBonusJugador();
+        ActualizarHUD();
+        OnHuevosCambiados?.Invoke(HuevosRecogidos, maxHuevos);
+    }
+
+    public string IdsComoTexto()
+    {
+        return string.Join("|", idsRecogidos);
+    }
+
+    /// <summary>Repone los huevos de una partida guardada.</summary>
+    public void Restaurar(int cuantos, string ids)
+    {
+        HuevosRecogidos = Mathf.Clamp(cuantos, 0, maxHuevos);
+        idsRecogidos.Clear();
+        foreach (string id in ids.Split('|'))
+        {
+            if (id.Length > 0) idsRecogidos.Add(id);
+        }
         ActualizarHUD();
         OnHuevosCambiados?.Invoke(HuevosRecogidos, maxHuevos);
     }
@@ -165,10 +206,15 @@ public class GestorHuevosMejora : MonoBehaviour
 
         int indiceNuevo = HuevosRecogidos;
         HuevosRecogidos++;
+        Logros.HuevoRecogido(HuevosRecogidos, maxHuevos);
+        Huevos.Coger(1, indiceNuevo);
 
         VincularYAplicarBonusJugador();
         ActualizarHUD();
         OnHuevosCambiados?.Invoke(HuevosRecogidos, maxHuevos);
+
+        if (HuevosRecogidos < maxHuevos) Aviso.Mostrar("HUEVO RESCATADO", "=" + Textos.Con("Llevas {0} de {1} en este capítulo.", HuevosRecogidos, maxHuevos), 4f);
+        else Aviso.Mostrar("NIDO COMPLETO", "La espada de Oru pega más fuerte.", 6f);
 
         if (indiceNuevo >= 0 && indiceNuevo < iconosHuevos.Count && iconosHuevos[indiceNuevo] != null)
         {
@@ -187,8 +233,8 @@ public class GestorHuevosMejora : MonoBehaviour
         if (ataqueVinculado != ataque)
         {
             ataqueVinculado = ataque;
-            danioBaseRapido = ataque.danioRapido > 0 ? ataque.danioRapido : 1;
-            danioBaseCarga = ataque.danioCarga > 0 ? ataque.danioCarga : 3;
+            danioBaseRapido = ataque.danioRapido > 0 ? ataque.danioRapido : 2;
+            danioBaseCarga = ataque.danioCarga > 0 ? ataque.danioCarga : 4;
         }
 
         ataqueVinculado.danioRapido = danioBaseRapido + BonusDanio;
@@ -234,7 +280,6 @@ public class GestorHuevosMejora : MonoBehaviour
         tituloRt.sizeDelta = new Vector2(-24f, 20f);
 
         textoTitulo = tituloObj.AddComponent<Text>();
-        textoTitulo.text = "HUEVOS (+0 ATQ)";
         textoTitulo.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
         textoTitulo.fontSize = 14;
         textoTitulo.fontStyle = FontStyle.Bold;
@@ -282,8 +327,8 @@ public class GestorHuevosMejora : MonoBehaviour
         if (textoTitulo != null)
         {
             textoTitulo.text = BonusDanio > 0
-                ? $"HUEVOS (+{BonusDanio} ATQ)"
-                : "HUEVOS";
+                ? Textos.Con("HUEVOS (+{0} ATQ)", BonusDanio)
+                : Textos.De("HUEVOS");
         }
 
         for (int i = 0; i < iconosHuevos.Count; i++)
@@ -291,7 +336,8 @@ public class GestorHuevosMejora : MonoBehaviour
             Image img = iconosHuevos[i];
             if (img == null) continue;
 
-            bool recogido = i < HuevosRecogidos;
+            int capitulo = CapituloDelMarcador;
+            bool recogido = capitulo < 2 ? i < HuevosRecogidos : Huevos.Tiene(capitulo, i);
             img.sprite = recogido ? spriteRelleno : spriteContorno;
             img.color = recogido ? colorHuevoActivo : colorContornoVacio;
         }

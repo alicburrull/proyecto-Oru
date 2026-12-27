@@ -38,6 +38,14 @@ MonoBehaviour:
   golemDeteccion: {fileID: 8300000, guid: f100a000000040008000000000000019, type: 3}
   plantaDanio: {fileID: 8300000, guid: f100a000000040008000000000000015, type: 3}
   plantaMuerte: {fileID: 8300000, guid: f100a000000040008000000000000016, type: 3}
+  finalGota1: {fileID: 8300000, guid: f100a000000040008000000000000020, type: 3}
+  finalGota2: {fileID: 8300000, guid: f100a000000040008000000000000021, type: 3}
+  finalBocaAbre: {fileID: 8300000, guid: f100a000000040008000000000000022, type: 3}
+  finalBocaCierra: {fileID: 8300000, guid: f100a000000040008000000000000023, type: 3}
+  logroBronce: {fileID: 8300000, guid: f500a000000040008000000000000040, type: 3}
+  logroPlata: {fileID: 8300000, guid: f500a000000040008000000000000041, type: 3}
+  logroOro: {fileID: 8300000, guid: f500a000000040008000000000000042, type: 3}
+  logroPlatino: {fileID: 8300000, guid: f500a000000040008000000000000043, type: 3}
   volumenMusicaFondo: 0.24
   volumenAmbienteCueva: 0.34
   duracionIntroCueva: 4.5
@@ -53,3 +61,6 @@ MonoBehaviour:
   volumenPlantaDanio: 0.85
   volumenPlantaMuerte: 0.95
   volumenEstalactita: 0.3
+  volumenFinalGota: 0.7
+  volumenFinalBoca: 0.9
+  volumenLogro: 0.85

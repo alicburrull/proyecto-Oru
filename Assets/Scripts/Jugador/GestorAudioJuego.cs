@@ -98,12 +98,17 @@ public class GestorAudioJuego : MonoBehaviour
             VincularGestorHuevos();
         }
 
+        Sonidos.Aplicar(fuenteMusica);
+        Sonidos.Aplicar(fuenteAmbiente);
+        Sonidos.Aplicar(fuenteDeteccionGolem);
+
         // Ducking suave de la música de fondo mientras suena el audio de detección del Golem (10s)
         if (!musicaEnTransicion && fuenteMusica != null && fuenteMusica.isPlaying && catalogo != null)
         {
-            bool golemSonando = fuenteDeteccionGolem != null && fuenteDeteccionGolem.isPlaying;
-            float volObjetivo = golemSonando ? catalogo.volumenMusicaFondo * 0.2f : catalogo.volumenMusicaFondo;
-            fuenteMusica.volume = Mathf.MoveTowards(fuenteMusica.volume, volObjetivo, Time.unscaledDeltaTime * 0.6f);
+            bool golemSonando = fuenteDeteccionGolem != null && fuenteDeteccionGolem.isPlaying && !fuenteDeteccionGolem.mute;
+            float factorMusica = golemSonando ? 0.2f : (MenuPausa.EstaPausado ? 0.45f : 1f);
+            float volObjetivo = catalogo.volumenMusicaFondo * factorMusica * GestorAjustes.Musica;
+            fuenteMusica.volume = Mathf.MoveTowards(fuenteMusica.volume, volObjetivo, Time.unscaledDeltaTime * 0.9f);
         }
     }
 
@@ -124,7 +129,7 @@ public class GestorAudioJuego : MonoBehaviour
 
     void CrearFuentesAudio()
     {
-        fuenteMusica = CrearFuente2D("FuenteMusicaFondo", loop: true, ignorePause: false);
+        fuenteMusica = CrearFuente2D("FuenteMusicaFondo", loop: true, ignorePause: true); // Sigue sonando, más baja, en el menú de pausa
         fuenteAmbiente = CrearFuente2D("FuenteAmbiente", loop: false, ignorePause: false);
         fuenteUI = CrearFuente2D("FuenteUI", loop: false, ignorePause: true);
         fuenteSFXCombate = CrearFuente2D("FuenteSFXCombate", loop: false, ignorePause: false);
@@ -193,7 +198,7 @@ public class GestorAudioJuego : MonoBehaviour
             return catalogo.musicaNivel2;
         if (string.Equals(nombreEscena, "Nivel3", StringComparison.OrdinalIgnoreCase))
             return catalogo.musicaNivel3;
-        return null;
+        return NivelCapitulo.Actual != null ? NivelCapitulo.Actual.musica : null;
     }
 
     IEnumerator TransicionarMusicaRoutine(AudioClip nuevoClip)
@@ -219,9 +224,10 @@ public class GestorAudioJuego : MonoBehaviour
             fuenteMusica.clip = nuevoClip;
             fuenteMusica.loop = true;
             fuenteMusica.volume = 0f;
+            Sonidos.Aplicar(fuenteMusica);
             fuenteMusica.Play();
 
-            float volDest = Mathf.Clamp01(catalogo.volumenMusicaFondo);
+            float volDest = Mathf.Clamp01(catalogo.volumenMusicaFondo) * GestorAjustes.Musica;
             float t = 0f;
             const float durIn = 0.9f;
             while (t < durIn)
@@ -273,9 +279,10 @@ public class GestorAudioJuego : MonoBehaviour
         fuenteAmbiente.loop = false;
         fuenteAmbiente.clip = catalogo.ambienteCuevaLatido;
         fuenteAmbiente.volume = 0f;
+        Sonidos.Aplicar(fuenteAmbiente);
         fuenteAmbiente.Play();
 
-        float volObjetivo = Mathf.Clamp01(catalogo.volumenAmbienteCueva);
+        float volObjetivo = Mathf.Clamp01(catalogo.volumenAmbienteCueva) * GestorAjustes.Efectos;
         float durTotal = Mathf.Clamp(catalogo.duracionIntroCueva > 0f ? catalogo.duracionIntroCueva : 4.5f, 1.5f, catalogo.ambienteCuevaLatido.length);
         const float fadeIn = 0.65f;
         const float fadeOut = 1.6f;
@@ -482,19 +489,19 @@ public class GestorAudioJuego : MonoBehaviour
     public void ReproducirSonidoBotonMenu()
     {
         if (catalogo == null || catalogo.sonidoBotonMenu == null || fuenteUI == null) return;
-        fuenteUI.PlayOneShot(catalogo.sonidoBotonMenu, catalogo.volumenMenus);
+        fuenteUI.Sonar(catalogo.sonidoBotonMenu, catalogo.volumenMenus);
     }
 
     public void ReproducirDesbloqueoHuevo()
     {
         if (catalogo == null || catalogo.sonidoDesbloqueoHuevo == null || fuenteUI == null) return;
-        fuenteUI.PlayOneShot(catalogo.sonidoDesbloqueoHuevo, catalogo.volumenHuevo);
+        fuenteUI.Sonar(catalogo.sonidoDesbloqueoHuevo, catalogo.volumenHuevo);
     }
 
     public void ReproducirAvanceNivel()
     {
         if (catalogo == null || catalogo.sonidoAvanceNivel == null || fuenteUI == null) return;
-        fuenteUI.PlayOneShot(catalogo.sonidoAvanceNivel, catalogo.volumenAvanceNivel);
+        fuenteUI.Sonar(catalogo.sonidoAvanceNivel, catalogo.volumenAvanceNivel);
     }
 
     public void ReproducirDanioEnemigoBasico()
@@ -503,14 +510,14 @@ public class GestorAudioJuego : MonoBehaviour
         if (Time.time - ultimoSonidoDanioEnemigo < 0.06f) return;
         ultimoSonidoDanioEnemigo = Time.time;
         fuenteSFXEnemigos.pitch = UnityEngine.Random.Range(0.92f, 1.12f);
-        fuenteSFXEnemigos.PlayOneShot(catalogo.enemigoDanio, catalogo.volumenEnemigoDanio);
+        fuenteSFXEnemigos.Sonar(catalogo.enemigoDanio, catalogo.volumenEnemigoDanio);
     }
 
     public void ReproducirPasoGolem(float factorDistancia)
     {
         if (catalogo == null || catalogo.golemPaso == null || fuentePasosGolem == null) return;
         fuentePasosGolem.pitch = UnityEngine.Random.Range(0.90f, 1.04f);
-        fuentePasosGolem.PlayOneShot(catalogo.golemPaso, catalogo.volumenGolemPaso * Mathf.Clamp01(factorDistancia));
+        fuentePasosGolem.Sonar(catalogo.golemPaso, catalogo.volumenGolemPaso * Mathf.Clamp01(factorDistancia));
     }
 
     public void ReproducirDanioGolem()
@@ -518,14 +525,14 @@ public class GestorAudioJuego : MonoBehaviour
         if (catalogo == null || catalogo.golemDanio == null || fuenteSFXCombate == null) return;
         if (Time.time - ultimoSonidoDanioGolem < 0.14f) return;
         ultimoSonidoDanioGolem = Time.time;
-        fuenteSFXCombate.PlayOneShot(catalogo.golemDanio, catalogo.volumenGolemDanio);
+        fuenteSFXCombate.Sonar(catalogo.golemDanio, catalogo.volumenGolemDanio);
     }
 
     public void ReproducirMuerteGolem()
     {
         DetenerDeteccionGolem();
         if (catalogo == null || catalogo.golemMuerte == null || fuenteSFXCombate == null) return;
-        fuenteSFXCombate.PlayOneShot(catalogo.golemMuerte, catalogo.volumenGolemMuerte);
+        fuenteSFXCombate.Sonar(catalogo.golemMuerte, catalogo.volumenGolemMuerte);
     }
 
     public void ReproducirDeteccionGolem()
@@ -533,8 +540,24 @@ public class GestorAudioJuego : MonoBehaviour
         if (catalogo == null || catalogo.golemDeteccion == null || fuenteDeteccionGolem == null) return;
         fuenteDeteccionGolem.Stop();
         fuenteDeteccionGolem.clip = catalogo.golemDeteccion;
-        fuenteDeteccionGolem.volume = catalogo.volumenGolemDeteccion;
+        fuenteDeteccionGolem.volume = catalogo.volumenGolemDeteccion * GestorAjustes.Efectos;
+        Sonidos.Aplicar(fuenteDeteccionGolem);
         fuenteDeteccionGolem.Play();
+    }
+
+    /// <summary>
+    /// Corta en seco música, ambiente y efectos (final de la demo). La música vuelve sola al cargar otra escena.
+    /// </summary>
+    public void SilenciarTodo()
+    {
+        StopAllCoroutines();
+        rutinaMusica = null;
+        rutinaAmbiente = null;
+        musicaEnTransicion = false;
+        foreach (AudioSource fuente in GetComponentsInChildren<AudioSource>())
+        {
+            fuente.Stop();
+        }
     }
 
     public void DetenerDeteccionGolem()
@@ -550,26 +573,26 @@ public class GestorAudioJuego : MonoBehaviour
         if (catalogo == null || catalogo.plantaDanio == null || fuenteSFXCombate == null) return;
         if (Time.time - ultimoSonidoDanioPlanta < 0.14f) return;
         ultimoSonidoDanioPlanta = Time.time;
-        fuenteSFXCombate.PlayOneShot(catalogo.plantaDanio, catalogo.volumenPlantaDanio);
+        fuenteSFXCombate.Sonar(catalogo.plantaDanio, catalogo.volumenPlantaDanio);
     }
 
     public void ReproducirMuertePlanta()
     {
         if (catalogo == null || catalogo.plantaMuerte == null || fuenteSFXCombate == null) return;
-        fuenteSFXCombate.PlayOneShot(catalogo.plantaMuerte, catalogo.volumenPlantaMuerte);
+        fuenteSFXCombate.Sonar(catalogo.plantaMuerte, catalogo.volumenPlantaMuerte);
     }
 
     public void ReproducirMuerteVolador()
     {
         if (catalogo == null || catalogo.muerteVolador == null || fuenteSFXCombate == null) return;
-        fuenteSFXCombate.PlayOneShot(catalogo.muerteVolador, catalogo.volumenMuerteVolador);
+        fuenteSFXCombate.Sonar(catalogo.muerteVolador, catalogo.volumenMuerteVolador);
     }
 
     public void ReproducirCaidaEstalactita(float factorDistancia)
     {
         if (catalogo == null || catalogo.estalactitaCaida == null || fuenteEstalactitas == null) return;
         fuenteEstalactitas.pitch = UnityEngine.Random.Range(0.88f, 1.12f);
-        fuenteEstalactitas.PlayOneShot(catalogo.estalactitaCaida, catalogo.volumenEstalactita * Mathf.Clamp01(factorDistancia));
+        fuenteEstalactitas.Sonar(catalogo.estalactitaCaida, catalogo.volumenEstalactita * Mathf.Clamp01(factorDistancia));
     }
 }
 

@@ -1,20 +1,17 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.InputSystem;
 
 public class AtaqueJugador : MonoBehaviour
 {
-    [Header("Ataque rápido (Backspace)")]
-    public int danioRapido = 1;
+    [Header("Ataque rápido (Accion.Atacar)")]
+    public int danioRapido = 2;
     [Range(0.05f, 0.9f)] public float ventanaInicioRapido = 0.25f;
     [Range(0.2f, 0.95f)] public float ventanaFinRapido = 0.85f;
     public float radioHojaRapida = 0.8f;
 
-    [Header("Ataque con carga (3x Enter — 3 PS en el giro 360° final)")]
-    public int danioCarga = 3;
-    public int pulsacionesNecesarias = 3;
-    public float ventanaEntrePulsaciones = 0.5f;
+    [Header("Ataque con carga (Accion.Cargado — 4 PS en el giro 360° final)")]
+    public int danioCarga = 4;
     public float cooldownCarga = 3.2f;
     [Range(0.2f, 0.9f)] public float ventanaInicioCarga = 0.55f;
     [Range(0.5f, 0.96f)] public float ventanaFinCarga = 0.90f;
@@ -39,16 +36,18 @@ public class AtaqueJugador : MonoBehaviour
     private float siguienteRapido = 0f;
     private float siguienteCarga = 0f;
     private bool enAnimacionAtaque = false;
+    private bool ataqueActualEsCargado = false;
     private bool hojaActivaDebug = false;
     private float direccion = 1f;
-    private int contadorPulsaciones = 0;
-    private float ultimaPulsacion = -10f;
+    private float pedidoRapido = -10f;
+    private float pedidoCarga = -10f;
+    private const float MARGEN_PEDIDO = 0.18f; // Si se pulsa un poco antes de poder atacar, el ataque sale en cuanto se puede
 
     void Awake()
     {
         // Valores seguros ante prefabs antiguos sin estos campos serializados
-        if (danioRapido <= 0) danioRapido = 1;
-        if (danioCarga <= 0) danioCarga = 3;
+        if (danioRapido <= 0) danioRapido = 2;
+        if (danioCarga <= 0) danioCarga = 4;
         if (ventanaInicioRapido <= 0f || ventanaInicioRapido >= 0.85f) ventanaInicioRapido = 0.25f;
         if (ventanaFinRapido <= ventanaInicioRapido) ventanaFinRapido = 0.85f;
         if (ventanaInicioCarga <= 0f || ventanaInicioCarga >= 0.88f) ventanaInicioCarga = 0.55f;
@@ -145,7 +144,7 @@ public class AtaqueJugador : MonoBehaviour
 
     void Update()
     {
-        if (Keyboard.current == null)
+        if (MenuPausa.BloqueaEntradaJugador)
         {
             return;
         }
@@ -156,44 +155,30 @@ public class AtaqueJugador : MonoBehaviour
         }
         else
         {
-            if (Keyboard.current.aKey.isPressed || Keyboard.current.leftArrowKey.isPressed)
-                direccion = -1f;
-            if (Keyboard.current.dKey.isPressed || Keyboard.current.rightArrowKey.isPressed)
-                direccion = 1f;
+            if (Entrada.Horizontal != 0f) direccion = Entrada.Horizontal;
         }
 
         bool enSuelo = salto == null || salto.EstaEnSuelo;
 
-        if (!enSuelo || enAnimacionAtaque)
+        if (!enSuelo)
         {
-            contadorPulsaciones = 0;
+            pedidoRapido = pedidoCarga = -10f;
             return;
         }
 
-        if (Keyboard.current.backspaceKey.wasPressedThisFrame)
+        if (Entrada.Pulsada(Accion.Atacar)) pedidoRapido = Time.time;
+        if (Entrada.Pulsada(Accion.Cargado)) pedidoCarga = Time.time;
+        if (enAnimacionAtaque) return;
+
+        if (Time.time - pedidoCarga < MARGEN_PEDIDO)
         {
-            AtaqueRapido();
+            pedidoCarga = pedidoRapido = -10f;
+            AtaqueConCarga();
         }
-
-        if (Keyboard.current.enterKey.wasPressedThisFrame ||
-            Keyboard.current.numpadEnterKey.wasPressedThisFrame)
+        else if (Time.time - pedidoRapido < MARGEN_PEDIDO && Time.time >= siguienteRapido)
         {
-            if (Time.time - ultimaPulsacion <= ventanaEntrePulsaciones)
-            {
-                contadorPulsaciones++;
-            }
-            else
-            {
-                contadorPulsaciones = 1;
-            }
-
-            ultimaPulsacion = Time.time;
-
-            if (contadorPulsaciones >= pulsacionesNecesarias)
-            {
-                contadorPulsaciones = 0;
-                AtaqueConCarga();
-            }
+            pedidoRapido = -10f;
+            AtaqueRapido();
         }
     }
 
@@ -205,6 +190,7 @@ public class AtaqueJugador : MonoBehaviour
         }
 
         enAnimacionAtaque = true;
+        ataqueActualEsCargado = false;
         audioJugador?.ReproducirAtaqueRapido();
 
         if (anim != null)
@@ -233,6 +219,7 @@ public class AtaqueJugador : MonoBehaviour
         }
 
         enAnimacionAtaque = true;
+        ataqueActualEsCargado = true;
         siguienteCarga = Time.time + cooldownCarga;
         audioJugador?.ReproducirAtaqueCargado();
 
@@ -411,8 +398,14 @@ public class AtaqueJugador : MonoBehaviour
             IDaniable objetivo = c.GetComponentInParent<IDaniable>();
             if (objetivo != null && yaGolpeados.Add(objetivo))
             {
+                Vector3 puntoGolpe = c.bounds.ClosestPoint(puntaEspada != null ? puntaEspada.position : c.bounds.center);
+                puntoGolpe.y = Mathf.Max(puntoGolpe.y, c.bounds.min.y + c.bounds.size.y * 0.35f);
+                float ladoGolpe = Mathf.Abs(c.bounds.center.x - transform.position.x) > 0.05f ? Mathf.Sign(c.bounds.center.x - transform.position.x) : direccion;
+
                 GestorAudioJuego.AsegurarInstancia().NotificarImpactoEnemigo(c.gameObject);
                 objetivo.RecibirDanio(danio);
+                Efectos.Impacto(puntoGolpe, ladoGolpe, ataqueActualEsCargado);
+                if (ataqueActualEsCargado && !(objetivo is CajaRompibleHuevo)) Logros.GolpeCargado();
                 Debug.Log("[AtaqueJugador] Impacto con punta de espada sobre " + c.gameObject.name + " (-" + danio + " PS)");
 
                 EnemyCrawler hormiga = c.GetComponentInParent<EnemyCrawler>();

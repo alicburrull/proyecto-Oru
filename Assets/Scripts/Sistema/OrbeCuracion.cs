@@ -36,7 +36,9 @@ public class OrbeCuracion : MonoBehaviour
     {
         GameObject orbe = GameObject.CreatePrimitive(PrimitiveType.Sphere);
         orbe.name = "OrbeCuracion";
-        orbe.transform.position = new Vector3(posicion.x, Mathf.Max(posicion.y, 1.1f), 0.5f);
+        // En los tres primeros niveles el suelo está en y = 0; en los del capítulo 2, a cualquier altura
+        float altura = NivelCapitulo.Actual != null ? posicion.y + 0.6f : Mathf.Max(posicion.y, 1.1f);
+        orbe.transform.position = new Vector3(posicion.x, altura, 0.5f);
         orbe.transform.localScale = Vector3.one * 0.55f;
 
         SphereCollider col = orbe.GetComponent<SphereCollider>();
